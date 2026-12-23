@@ -260,6 +260,7 @@ function migrateV14(input, options = {}) {
       migrated_at: options.migratedAt || null,
       status:'needs_review',
       address_conflicts:conflicts,
+      warnings,
       notes:[
         'Migration is a structural conversion, not a design or legal compliance review.',
         'Legacy values are retained exactly in legacy.mdrBrief.',
