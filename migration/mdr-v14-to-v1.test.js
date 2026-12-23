@@ -96,3 +96,22 @@ test('activities are emitted in the canonical string-array format', () => {
   const out=migrateV14({client:{hobbies:'Cycling',sports:'Swimming'}});
   assert.deepEqual(out.client.activities,['Cycling','Swimming']);
 });
+
+
+test('normalizes historical Grundstück field layouts like the live v1.4 loader', () => {
+  const out = migrateV14({
+    fields:{
+      site0:'Deutschland',site1:'Bayern',site2:'85598',site3:'Vaterstetten',
+      site4:'Karl-Böhm-Straße',site5:'164',site6:'Gemarkung X',
+      site7:'Flurstück 18',site8:'856',site9:'B-Plan geprüft',site10:'3 m'
+    },
+    address:{country:'Deutschland',state:'Bayern',postcode:'85598',city:'Vaterstetten',street:'Karl-Böhm-Straße',number:'164'}
+  });
+  assert.equal(out.site.address.locality,'Vaterstetten');
+  assert.equal(out.site.address.street,'Karl-Böhm-Straße');
+  assert.equal(out.site.address.house_number,'164');
+  assert.equal(out.site.cadastral.district,'Gemarkung X');
+  assert.equal(out.site.cadastral.parcel_id,'Flurstück 18');
+  assert.equal(out.site.area.value,856);
+  assert.equal(out.legacy.mdrBrief.fields.site4,'Karl-Böhm-Straße');
+});
