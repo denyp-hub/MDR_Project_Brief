@@ -311,7 +311,14 @@
               "nature_conservation",
               "soil_protection",
               "archaeology_or_heritage",
-              "other"
+              "other",
+              "indoor_mould",
+              "moisture_damage",
+              "surface_condensation",
+              "persistent_high_indoor_humidity",
+              "thermal_bridge_related_mould",
+              "construction_moisture",
+              "water_leak_damage"
             ]
           }
         }
