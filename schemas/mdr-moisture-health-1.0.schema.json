@@ -1,0 +1,817 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://denyp-hub.github.io/MDR_Project_Brief/schemas/mdr-moisture-health-1.0.schema.json",
+  "title": "MDR Building Health & Moisture Intelligence",
+  "description": "Evidence-aware assessment and prevention of moisture damage, condensation and mould. Not a substitute for hygrothermal calculations, specialist diagnosis or statutory approval.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "module_version",
+    "project_ref",
+    "building_ref",
+    "jurisdiction",
+    "building_status",
+    "assessment_status",
+    "site_inputs",
+    "moisture_sources",
+    "envelope_review",
+    "indoor_environment",
+    "findings",
+    "risk_assessments",
+    "design_measures",
+    "client_summary",
+    "open_questions",
+    "professional_review",
+    "limitations"
+  ],
+  "properties": {
+    "module_version": {
+      "const": "1.0.0"
+    },
+    "project_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "building_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "jurisdiction": {
+      "$ref": "#/$defs/jurisdiction"
+    },
+    "building_status": {
+      "enum": [
+        "new_build",
+        "existing_building",
+        "refurbishment",
+        "extension",
+        "unknown"
+      ]
+    },
+    "assessment_status": {
+      "enum": [
+        "not_started",
+        "data_collection",
+        "screening",
+        "requires_investigation",
+        "under_professional_review",
+        "reviewed",
+        "closed"
+      ]
+    },
+    "site_inputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "site_investigation_ref",
+        "ground_moisture_status",
+        "groundwater_status"
+      ],
+      "properties": {
+        "site_investigation_ref": {
+          "type": "string"
+        },
+        "ground_moisture_status": {
+          "enum": [
+            "unknown",
+            "dry_reported",
+            "moisture_reported",
+            "saturated_reported",
+            "professionally_assessed"
+          ]
+        },
+        "groundwater_status": {
+          "enum": [
+            "unknown",
+            "not_observed",
+            "observed",
+            "seasonal_data_available",
+            "professionally_assessed"
+          ]
+        },
+        "capillary_rise_potential": {
+          "enum": [
+            "unknown",
+            "low_indication",
+            "potential",
+            "confirmed_by_assessment",
+            "not_applicable"
+          ]
+        },
+        "climate_data_ref": {
+          "type": "string"
+        },
+        "terrain_and_exposure_notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        }
+      }
+    },
+    "moisture_sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/moisture_source"
+      }
+    },
+    "envelope_review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "assemblies",
+        "interfaces"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "not_assessed",
+            "preliminary_review",
+            "calculation_required",
+            "professionally_reviewed"
+          ]
+        },
+        "assemblies": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/assembly"
+          }
+        },
+        "interfaces": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/interface"
+          }
+        },
+        "airtightness_strategy": {
+          "enum": [
+            "unknown",
+            "not_defined",
+            "concept_defined",
+            "tested",
+            "professionally_reviewed"
+          ]
+        },
+        "ventilation_concept": {
+          "enum": [
+            "unknown",
+            "natural",
+            "mechanical_extract",
+            "balanced_mechanical_heat_recovery",
+            "hybrid",
+            "not_applicable",
+            "requires_design"
+          ]
+        },
+        "ventilation_evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "indoor_environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "observations"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "not_measured",
+            "screening",
+            "monitored",
+            "professionally_assessed"
+          ]
+        },
+        "observations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "location_ref",
+              "period_status",
+              "evidence"
+            ],
+            "properties": {
+              "location_ref": {
+                "type": "string"
+              },
+              "period_status": {
+                "enum": [
+                  "single_observation",
+                  "short_term_monitoring",
+                  "long_term_monitoring",
+                  "unknown"
+                ]
+              },
+              "air_temperature_c": {
+                "type": "number"
+              },
+              "relative_humidity_percent": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "surface_temperature_c": {
+                "type": "number"
+              },
+              "surface_moisture_status": {
+                "enum": [
+                  "unknown",
+                  "dry_indication",
+                  "elevated_moisture",
+                  "visible_condensation",
+                  "visible_mould",
+                  "not_applicable"
+                ]
+              },
+              "measurement_method": {
+                "type": "string"
+              },
+              "measured_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "seasonal_context": {
+                "type": "string"
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/evidence"
+                }
+              }
+            }
+          }
+        },
+        "ventilation_information": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "occupancy_and_moisture_load_notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/finding"
+      }
+    },
+    "risk_assessments": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/risk"
+      }
+    },
+    "design_measures": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/measure"
+      }
+    },
+    "client_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "plain_language_status",
+        "what_is_known",
+        "what_needs_checking",
+        "why_it_matters",
+        "next_steps"
+      ],
+      "properties": {
+        "plain_language_status": {
+          "enum": [
+            "no_issue_identified_in_available_data",
+            "potential_risk_needs_checking",
+            "issue_observed_cause_not_confirmed",
+            "cause_assessed_action_required",
+            "professionally_reviewed"
+          ]
+        },
+        "what_is_known": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "what_needs_checking": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "why_it_matters": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "next_steps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "cost_and_timing_note": {
+          "type": "string"
+        }
+      }
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "professional_review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "required_before_final_moisture_design",
+        "required_before_remediation_specification",
+        "decision"
+      ],
+      "properties": {
+        "required_before_final_moisture_design": {
+          "const": true
+        },
+        "required_before_remediation_specification": {
+          "const": true
+        },
+        "decision": {
+          "enum": [
+            "not_reviewed",
+            "incomplete",
+            "additional_diagnostics_required",
+            "accepted_for_next_stage",
+            "rejected"
+          ]
+        },
+        "reviewer_roles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "reviewed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "$defs": {
+    "jurisdiction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "country",
+        "region",
+        "municipality"
+      ],
+      "properties": {
+        "country": {
+          "type": "string"
+        },
+        "region": {
+          "type": "string"
+        },
+        "municipality": {
+          "type": "string"
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "reference",
+        "status"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "site_investigation",
+            "geotechnical_report",
+            "survey",
+            "climate_dataset",
+            "building_physics_calculation",
+            "thermography",
+            "moisture_measurement",
+            "logger_record",
+            "visual_inspection",
+            "laboratory_test",
+            "manufacturer_data",
+            "official_standard",
+            "user_provided",
+            "other"
+          ]
+        },
+        "reference": {
+          "type": "string",
+          "minLength": 1
+        },
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "publisher": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "unverified",
+            "review_required",
+            "reviewed",
+            "professionally_verified",
+            "superseded"
+          ]
+        }
+      }
+    },
+    "moisture_source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mechanism",
+        "status",
+        "locations",
+        "evidence"
+      ],
+      "properties": {
+        "mechanism": {
+          "enum": [
+            "capillary_rising_damp",
+            "groundwater_pressure",
+            "rain_penetration",
+            "roof_or_facade_leak",
+            "plumbing_leak",
+            "construction_moisture",
+            "surface_condensation",
+            "interstitial_condensation",
+            "thermal_bridge",
+            "high_indoor_moisture_load",
+            "inadequate_ventilation",
+            "unknown",
+            "other"
+          ]
+        },
+        "status": {
+          "enum": [
+            "not_assessed",
+            "suspected",
+            "observed",
+            "investigated",
+            "confirmed",
+            "ruled_out",
+            "not_applicable"
+          ]
+        },
+        "locations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "cause_statement": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "assembly": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "assembly_ref",
+        "type",
+        "status",
+        "layers",
+        "evidence"
+      ],
+      "properties": {
+        "assembly_ref": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "ground_floor",
+            "basement_wall",
+            "external_wall",
+            "roof",
+            "window_reveal",
+            "balcony_connection",
+            "wet_room",
+            "other"
+          ]
+        },
+        "status": {
+          "enum": [
+            "concept_only",
+            "data_incomplete",
+            "calculation_required",
+            "professionally_reviewed"
+          ]
+        },
+        "layers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "role",
+              "material_status"
+            ],
+            "properties": {
+              "role": {
+                "type": "string"
+              },
+              "material": {
+                "type": "string"
+              },
+              "material_status": {
+                "enum": [
+                  "unknown",
+                  "proposed",
+                  "specified",
+                  "verified"
+                ]
+              },
+              "thickness_mm": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "vapour_control_role": {
+                "type": "string"
+              },
+              "capillary_control_role": {
+                "type": "string"
+              },
+              "source_ref": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "interface": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "interface_type",
+        "status",
+        "risk_note"
+      ],
+      "properties": {
+        "interface_type": {
+          "enum": [
+            "foundation_wall",
+            "slab_wall",
+            "dpc_transition",
+            "plinth_facade",
+            "window_reveal",
+            "roof_wall",
+            "balcony_wall",
+            "service_penetration",
+            "thermal_bridge",
+            "other"
+          ]
+        },
+        "status": {
+          "enum": [
+            "not_reviewed",
+            "detail_required",
+            "coordinated",
+            "professionally_reviewed"
+          ]
+        },
+        "risk_note": {
+          "type": "string"
+        },
+        "responsible_role": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        }
+      }
+    },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "topic",
+        "statement",
+        "status",
+        "evidence"
+      ],
+      "properties": {
+        "topic": {
+          "type": "string"
+        },
+        "statement": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "symptom_only",
+            "indicative",
+            "requires_diagnostics",
+            "cause_confirmed",
+            "professionally_reviewed",
+            "ruled_out"
+          ]
+        },
+        "location_ref": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "risk": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "risk_type",
+        "status",
+        "basis",
+        "review_status"
+      ],
+      "properties": {
+        "risk_type": {
+          "enum": [
+            "surface_condensation",
+            "mould_growth",
+            "capillary_moisture",
+            "groundwater_ingress",
+            "interstitial_condensation",
+            "thermal_bridge",
+            "construction_moisture",
+            "ventilation_related",
+            "other"
+          ]
+        },
+        "status": {
+          "enum": [
+            "unknown",
+            "screening_indication",
+            "requires_calculation",
+            "requires_investigation",
+            "low_risk_in_assessed_scope",
+            "risk_identified",
+            "professionally_assessed"
+          ]
+        },
+        "basis": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        },
+        "review_status": {
+          "enum": [
+            "not_reviewed",
+            "specialist_review_required",
+            "professionally_reviewed"
+          ]
+        }
+      }
+    },
+    "measure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "measure_type",
+        "status",
+        "design_intent",
+        "review_status"
+      ],
+      "properties": {
+        "measure_type": {
+          "enum": [
+            "capillary_break",
+            "horizontal_damp_proof_course",
+            "vertical_waterproofing",
+            "drainage",
+            "thermal_bridge_reduction",
+            "airtightness",
+            "ventilation",
+            "construction_drying",
+            "leak_repair",
+            "material_compatibility",
+            "monitoring",
+            "other"
+          ]
+        },
+        "status": {
+          "enum": [
+            "considered",
+            "proposed",
+            "specified",
+            "implemented",
+            "verified"
+          ]
+        },
+        "design_intent": {
+          "type": "string"
+        },
+        "review_status": {
+          "enum": [
+            "not_reviewed",
+            "requires_specialist_review",
+            "professionally_reviewed"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        }
+      }
+    }
+  }
+}
