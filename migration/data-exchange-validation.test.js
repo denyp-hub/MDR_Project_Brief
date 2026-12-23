@@ -11,9 +11,10 @@ const conceptSchema = require('../schemas/mdr-architectural-concept-1.0.schema.j
 const raumprogrammSchema = require('../schemas/mdr-raumprogramm-1.0.schema.json');
 const engineeringSchema = require('../schemas/mdr-design-engineering-1.0.schema.json');
 const investigationsSchema = require('../schemas/mdr-site-investigations-1.0.schema.json');
+const moistureHealthSchema = require('../schemas/mdr-moisture-health-1.0.schema.json');
 const fixture = JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures','v1.4-synthetic-project.json'),'utf8'));
 const { migrateV14 } = require('./mdr-v14-to-v1');
-function validator(){ const ajv=new Ajv2020({allErrors:true,strict:false,validateFormats:false}); ajv.addSchema(projectSchema); ajv.addSchema(urbanSchema); ajv.addSchema(conceptSchema); ajv.addSchema(raumprogrammSchema); ajv.addSchema(engineeringSchema); ajv.addSchema(investigationsSchema); return ajv.compile(exchangeSchema); }
+function validator(){ const ajv=new Ajv2020({allErrors:true,strict:false,validateFormats:false}); ajv.addSchema(projectSchema); ajv.addSchema(urbanSchema); ajv.addSchema(conceptSchema); ajv.addSchema(raumprogrammSchema); ajv.addSchema(engineeringSchema); ajv.addSchema(investigationsSchema); ajv.addSchema(moistureHealthSchema); return ajv.compile(exchangeSchema); }
 function packageFor(project){ return {exchange_version:'1.0.0',package_id:'mdr-pkg-synthetic-0001',created_at:'2026-12-23T12:00:00Z',producer:{id:'mdr-project-brief',version:'1.4.0'},consumer:{id:'mdr-intelligence-engine',version:'1.0.0'},payload:{media_type:'application/vnd.mdr.project+json',schema_uri:'https://denyp-hub.github.io/MDR_Project_Brief/schemas/mdr-project-1.0.schema.json',project},transfer_policy:{mode:'copy',source_is_immutable:true,requires_recipient_validation:true,contains_legacy_snapshot:true,excluded_paths:[],notes:['Synthetic CI fixture only']}}; }
 test('Data Exchange 1.0 envelope accepts a migrated canonical project',()=>{ const project=migrateV14(fixture); const validate=validator(); const pack=packageFor(project); assert.equal(validate(pack),true,JSON.stringify(validate.errors,null,2)); });
 test('Data Exchange rejects unsupported major versions and mutable source policy',()=>{ const project=migrateV14(fixture); const validate=validator(); const badVersion=packageFor(project); badVersion.exchange_version='2.0.0'; assert.equal(validate(badVersion),false); const mutable=packageFor(project); mutable.transfer_policy.source_is_immutable=false; assert.equal(validate(mutable),false); });
@@ -125,6 +126,30 @@ test('Data Exchange carries geodetic and geotechnical investigation records with
   professional_review:{required_before_foundation_design:true,required_before_construction_documentation:true,decision:'incomplete',reviewer_roles:['Surveyor','Geotechnical engineer']},
   limitations:['Synthetic fixture only; not a design basis.'],
   request_packages:[{id:'REQ-GEO-EXCHANGE-001',discipline:'geodetic_survey',status:'ready_for_issue',purpose:'Prepare the survey basis for synthetic concept studies.',scope_items:['Survey parcel features and terrain levels.'],site_information_status:'partial',technical_basis_status:'jurisdiction_review_required',technical_basis_refs:[],deliverables:['Topographic survey plan with coordinate and height references.'],provider_requirements:['Qualified surveyor'],provider_questions:['Confirm suitable survey control and accuracy.'],exclusions:['No legal boundary determination unless commissioned.'],commercial_status:'not_requested'}]
+ };
+ const before=JSON.stringify(project);
+ const validate=validator();
+ assert.equal(validate(pack),true,JSON.stringify(validate.errors,null,2));
+ assert.equal(JSON.stringify(project),before);
+});
+
+
+test('Data Exchange carries Building Health and Moisture assessment with provenance and review gates',()=>{
+ const project=migrateV14(fixture);
+ const pack=packageFor(project);
+ pack.payload.building_health_moisture={
+  module_version:'1.0.0',project_ref:'SYNTH-001',building_ref:'BUILDING-SYNTH-01',
+  jurisdiction:{country:'Deutschland',region:'Bayern',municipality:'Beispielstadt'},
+  building_status:'new_build',assessment_status:'screening',
+  site_inputs:{site_investigation_ref:'SITE-SYNTH-01',ground_moisture_status:'unknown',groundwater_status:'unknown',capillary_rise_potential:'unknown',evidence:[]},
+  moisture_sources:[{mechanism:'capillary_rising_damp',status:'not_assessed',locations:['foundation-wall interface'],evidence:[]}],
+  envelope_review:{status:'preliminary_review',assemblies:[],interfaces:[{interface_type:'plinth_facade',status:'detail_required',risk_note:'Synthetic review item.'}],airtightness_strategy:'not_defined',ventilation_concept:'requires_design',ventilation_evidence:[]},
+  indoor_environment:{status:'not_measured',observations:[]},
+  findings:[],risk_assessments:[{risk_type:'mould_growth',status:'requires_investigation',basis:['No calculation available.'],evidence:[],review_status:'specialist_review_required'}],
+  design_measures:[],client_summary:{plain_language_status:'potential_risk_needs_checking',what_is_known:['Synthetic test only.'],what_needs_checking:['Moisture concept.'],why_it_matters:['Avoid moisture damage.'],next_steps:['Obtain professional review.']},
+  open_questions:['Confirm moisture concept.'],
+  professional_review:{required_before_final_moisture_design:true,required_before_remediation_specification:true,decision:'incomplete',reviewer_roles:['Building physicist']},
+  limitations:['Synthetic fixture only; no real building assessment.']
  };
  const before=JSON.stringify(project);
  const validate=validator();
