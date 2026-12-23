@@ -7,7 +7,6 @@ const Ajv2020 = require('ajv/dist/2020');
 const projectSchema = require('../schemas/mdr-project-1.0.schema.json');
 const exchangeSchema = require('../schemas/mdr-data-exchange-1.0.schema.json');
 const urbanSchema = require('../schemas/mdr-urban-context-1.0.schema.json');
-const urbanSchema = require('../schemas/mdr-urban-context-1.0.schema.json');
 const fixture = JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures','v1.4-synthetic-project.json'),'utf8'));
 const { migrateV14 } = require('./mdr-v14-to-v1');
 function validator(){ const ajv=new Ajv2020({allErrors:true,strict:false,validateFormats:false}); ajv.addSchema(projectSchema); ajv.addSchema(urbanSchema); return ajv.compile(exchangeSchema); }
