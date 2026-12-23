@@ -151,7 +151,6 @@
       "required": [
         "analysis_period_years",
         "discount_rate_status",
-        "discount_rate",
         "inflation_basis",
         "status",
         "included_categories"
