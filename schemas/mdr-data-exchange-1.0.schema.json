@@ -57,6 +57,9 @@
         },
         "raumprogramm": {
           "$ref": "mdr-raumprogramm-1.0.schema.json"
+        },
+        "design_engineering": {
+          "$ref": "mdr-design-engineering-1.0.schema.json"
         }
       }
     },
