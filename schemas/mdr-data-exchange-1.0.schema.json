@@ -51,6 +51,9 @@
         },
         "urban_context": {
           "$ref": "mdr-urban-context-1.0.schema.json"
+        },
+        "architectural_concept": {
+          "$ref": "mdr-architectural-concept-1.0.schema.json"
         }
       }
     },
