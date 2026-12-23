@@ -66,6 +66,9 @@
         },
         "building_health_moisture": {
           "$ref": "mdr-moisture-health-1.0.schema.json"
+        },
+        "budget_lifecycle": {
+          "$ref": "mdr-budget-lifecycle-1.0.schema.json"
         }
       }
     },
