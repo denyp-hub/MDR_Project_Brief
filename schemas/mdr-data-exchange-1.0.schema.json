@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://denyp-hub.github.io/MDR_Project_Brief/schemas/mdr-data-exchange-1.0.schema.json",
+  "title": "MDR Project Data Exchange package",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "exchange_version",
+    "package_id",
+    "created_at",
+    "producer",
+    "consumer",
+    "payload",
+    "transfer_policy"
+  ],
+  "properties": {
+    "exchange_version": {
+      "const": "1.0.0"
+    },
+    "package_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "producer": {
+      "$ref": "#/$defs/application"
+    },
+    "consumer": {
+      "$ref": "#/$defs/application"
+    },
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "media_type",
+        "schema_uri",
+        "project"
+      ],
+      "properties": {
+        "media_type": {
+          "const": "application/vnd.mdr.project+json"
+        },
+        "schema_uri": {
+          "const": "https://denyp-hub.github.io/MDR_Project_Brief/schemas/mdr-project-1.0.schema.json"
+        },
+        "project": {
+          "$ref": "mdr-project-1.0.schema.json"
+        }
+      }
+    },
+    "transfer_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "source_is_immutable",
+        "requires_recipient_validation",
+        "contains_legacy_snapshot"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "copy",
+            "reviewed_projection"
+          ]
+        },
+        "source_is_immutable": {
+          "const": true
+        },
+        "requires_recipient_validation": {
+          "const": true
+        },
+        "contains_legacy_snapshot": {
+          "type": "boolean"
+        },
+        "excluded_paths": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "integrity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "algorithm",
+        "digest",
+        "canonicalization"
+      ],
+      "properties": {
+        "algorithm": {
+          "const": "SHA-256"
+        },
+        "digest": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{64}$"
+        },
+        "canonicalization": {
+          "const": "RFC8785"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "application": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "version"
+      ],
+      "properties": {
+        "id": {
+          "enum": [
+            "mdr-project-brief",
+            "mdr-intelligence-engine",
+            "mdr-arh-lab",
+            "mdr-presentation"
+          ]
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "build": {
+          "type": "string"
+        },
+        "capabilities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
