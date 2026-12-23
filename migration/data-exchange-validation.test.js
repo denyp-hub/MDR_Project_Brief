@@ -13,9 +13,10 @@ const engineeringSchema = require('../schemas/mdr-design-engineering-1.0.schema.
 const investigationsSchema = require('../schemas/mdr-site-investigations-1.0.schema.json');
 const moistureHealthSchema = require('../schemas/mdr-moisture-health-1.0.schema.json');
 const budgetLifecycleSchema = require('../schemas/mdr-budget-lifecycle-1.0.schema.json');
+const projectLifecycleSchema = require('../schemas/mdr-project-lifecycle-1.0.schema.json');
 const fixture = JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures','v1.4-synthetic-project.json'),'utf8'));
 const { migrateV14 } = require('./mdr-v14-to-v1');
-function validator(){ const ajv=new Ajv2020({allErrors:true,strict:false,validateFormats:false}); ajv.addSchema(projectSchema); ajv.addSchema(urbanSchema); ajv.addSchema(conceptSchema); ajv.addSchema(raumprogrammSchema); ajv.addSchema(engineeringSchema); ajv.addSchema(investigationsSchema); ajv.addSchema(moistureHealthSchema); ajv.addSchema(budgetLifecycleSchema); return ajv.compile(exchangeSchema); }
+function validator(){ const ajv=new Ajv2020({allErrors:true,strict:false,validateFormats:false}); ajv.addSchema(projectSchema); ajv.addSchema(urbanSchema); ajv.addSchema(conceptSchema); ajv.addSchema(raumprogrammSchema); ajv.addSchema(engineeringSchema); ajv.addSchema(investigationsSchema); ajv.addSchema(moistureHealthSchema); ajv.addSchema(budgetLifecycleSchema); ajv.addSchema(projectLifecycleSchema); return ajv.compile(exchangeSchema); }
 function packageFor(project){ return {exchange_version:'1.0.0',package_id:'mdr-pkg-synthetic-0001',created_at:'2026-12-23T12:00:00Z',producer:{id:'mdr-project-brief',version:'1.4.0'},consumer:{id:'mdr-intelligence-engine',version:'1.0.0'},payload:{media_type:'application/vnd.mdr.project+json',schema_uri:'https://denyp-hub.github.io/MDR_Project_Brief/schemas/mdr-project-1.0.schema.json',project},transfer_policy:{mode:'copy',source_is_immutable:true,requires_recipient_validation:true,contains_legacy_snapshot:true,excluded_paths:[],notes:['Synthetic CI fixture only']}}; }
 test('Data Exchange 1.0 envelope accepts a migrated canonical project',()=>{ const project=migrateV14(fixture); const validate=validator(); const pack=packageFor(project); assert.equal(validate(pack),true,JSON.stringify(validate.errors,null,2)); });
 test('Data Exchange rejects unsupported major versions and mutable source policy',()=>{ const project=migrateV14(fixture); const validate=validator(); const badVersion=packageFor(project); badVersion.exchange_version='2.0.0'; assert.equal(validate(badVersion),false); const mutable=packageFor(project); mutable.transfer_policy.source_is_immutable=false; assert.equal(validate(mutable),false); });
@@ -181,4 +182,25 @@ test('Data Exchange carries Budget and Lifecycle Intelligence with transparent e
  const validate=validator();
  assert.equal(validate(pack),true,JSON.stringify(validate.errors,null,2));
  assert.equal(JSON.stringify(project),before);
+});
+
+
+test('Data Exchange carries the full project lifecycle with permit, tender, construction and handover controls',()=>{
+ const project=migrateV14(fixture);const pack=packageFor(project);
+ pack.payload.project_lifecycle={
+  module_version:'1.0.0',project_ref:'SYNTH-001',
+  jurisdiction:{country:'Deutschland',region:'Bayern',municipality:'Beispielstadt'},
+  project_stage:'permit_design',
+  phases:[{phase_id:'permit_design_submission',title:'Genehmigungsplanung',status:'in_progress',tasks:[{task_id:'BA-01',title:'Prepare permit package',status:'in_progress'}],deliverables:[{document_type:'permit_set',title:'Synthetic permit package',status:'draft'}]}],
+  permit_register:[{permit_type:'building_permit_bauantrag',authority:'Competent local authority',status:'preparation',evidence:[]}],
+  tender_packages:[{package_id:'LOT-01',title:'Shell construction',procurement_status:'planned',scope:['Synthetic scope'],bids:[]}],
+  construction_records:[],
+  handover:{status:'not_started',acceptance_records:[],defect_register:[],required_documents:[]},
+  operation:{status:'not_started',asset_register:[],maintenance_plan:[]},
+  client_summary:{current_stage:'Permit preparation',completed:[],next_decisions:['Confirm documents'],open_items:['Authority checklist']},
+  professional_controls:{responsible_professional_required:true,statutory_submissions_by_authorized_party:true,contract_award_requires_human_approval:true,acceptance_requires_human_signoff:true},
+  limitations:['Synthetic fixture only; not a legal submission or construction certification.']
+ };
+ const before=JSON.stringify(project);const validate=validator();
+ assert.equal(validate(pack),true,JSON.stringify(validate.errors,null,2));assert.equal(JSON.stringify(project),before);
 });
