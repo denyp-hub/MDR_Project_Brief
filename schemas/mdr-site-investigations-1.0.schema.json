@@ -1,0 +1,731 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://denyp-hub.github.io/MDR_Project_Brief/schemas/mdr-site-investigations-1.0.schema.json",
+  "title": "MDR Site Investigations — Geodetic, Geotechnical and Environmental",
+  "description": "Traceable record of site surveys and investigations. Does not replace licensed surveyors, geotechnical experts or specialist reports.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "investigation_version",
+    "project_ref",
+    "site_ref",
+    "jurisdiction",
+    "status",
+    "survey",
+    "ground_conditions",
+    "water_conditions",
+    "environmental_conditions",
+    "utilities_and_existing_assets",
+    "design_inputs",
+    "open_questions",
+    "professional_review"
+  ],
+  "properties": {
+    "investigation_version": {
+      "const": "1.0.0"
+    },
+    "project_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "site_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "jurisdiction": {
+      "$ref": "#/$defs/jurisdiction"
+    },
+    "status": {
+      "enum": [
+        "not_started",
+        "commissioned",
+        "fieldwork_in_progress",
+        "report_pending",
+        "partially_received",
+        "review_required",
+        "professionally_reviewed"
+      ]
+    },
+    "survey": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "coordinate_reference_status",
+        "deliverables"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "unknown",
+            "not_commissioned",
+            "commissioned",
+            "fieldwork_complete",
+            "report_received",
+            "professionally_reviewed"
+          ]
+        },
+        "coordinate_reference_status": {
+          "enum": [
+            "unknown",
+            "local_assumed",
+            "official_reference_confirmed",
+            "requires_surveyor_confirmation"
+          ]
+        },
+        "horizontal_reference": {
+          "type": "string"
+        },
+        "vertical_datum": {
+          "type": "string"
+        },
+        "units": {
+          "enum": [
+            "m",
+            "mm",
+            "unknown"
+          ]
+        },
+        "boundary_status": {
+          "enum": [
+            "unknown",
+            "indicative_only",
+            "cadastral_record_obtained",
+            "boundary_surveyed",
+            "boundary_disputed",
+            "requires_authority_confirmation"
+          ]
+        },
+        "deliverables": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/deliverable"
+          }
+        },
+        "features": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "property_boundaries",
+              "boundary_markers",
+              "topographic_levels",
+              "contours",
+              "breaklines",
+              "existing_buildings",
+              "retaining_walls",
+              "trees_and_protected_vegetation",
+              "roads_and_access",
+              "neighbouring_buildings",
+              "visible_utilities",
+              "drainage_features",
+              "watercourses",
+              "survey_control_points",
+              "other"
+            ]
+          }
+        },
+        "measurements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/measurement"
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "ground_conditions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "investigation_methods",
+        "findings"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "unknown",
+            "not_commissioned",
+            "fieldwork_in_progress",
+            "report_pending",
+            "reported",
+            "requires_additional_investigation",
+            "professionally_reviewed"
+          ]
+        },
+        "investigation_methods": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "boreholes",
+              "trial_pits",
+              "dynamic_probing",
+              "static_probing",
+              "CPT",
+              "laboratory_testing",
+              "geophysical_survey",
+              "historical_records",
+              "other"
+            ]
+          }
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/finding"
+          }
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "soil_layers",
+              "soil_description",
+              "groundwater_observations",
+              "bearing_resistance",
+              "settlement",
+              "excavation_conditions",
+              "slope_stability",
+              "rock_level",
+              "frost_susceptibility",
+              "soil_aggressiveness",
+              "soil_reuse",
+              "infiltration_capacity",
+              "contamination_indicators",
+              "earthquake_site_classification",
+              "other"
+            ]
+          }
+        },
+        "foundation_recommendations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "water_conditions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "findings"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "unknown",
+            "not_assessed",
+            "assessed",
+            "requires_seasonal_or_additional_data",
+            "professionally_reviewed"
+          ]
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/finding"
+          }
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "groundwater_level",
+              "seasonal_groundwater_variation",
+              "flood_hazard",
+              "surface_water",
+              "heavy_rain_runoff",
+              "drainage_discharge",
+              "infiltration_permission",
+              "water_protection_zone",
+              "waterproofing_exposure",
+              "other"
+            ]
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "environmental_conditions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "findings"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "unknown",
+            "not_assessed",
+            "screening_complete",
+            "detailed_assessment_required",
+            "assessed",
+            "professionally_reviewed"
+          ]
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/finding"
+          }
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "contaminated_land_register",
+              "suspected_contamination",
+              "demolition_materials",
+              "asbestos_or_hazardous_materials",
+              "radon",
+              "noise",
+              "air_quality",
+              "protected_species",
+              "protected_trees",
+              "nature_conservation",
+              "soil_protection",
+              "archaeology_or_heritage",
+              "other"
+            ]
+          }
+        }
+      }
+    },
+    "utilities_and_existing_assets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "assets"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "unknown",
+            "records_requested",
+            "records_received",
+            "site_located",
+            "professionally_reviewed"
+          ]
+        },
+        "assets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "asset_type",
+              "status"
+            ],
+            "properties": {
+              "asset_type": {
+                "enum": [
+                  "electricity",
+                  "gas",
+                  "potable_water",
+                  "wastewater",
+                  "stormwater",
+                  "district_heating",
+                  "telecommunications",
+                  "fibre",
+                  "private_well",
+                  "septic_system",
+                  "underground_tank",
+                  "other"
+                ]
+              },
+              "status": {
+                "enum": [
+                  "unknown",
+                  "record_only",
+                  "located_indicatively",
+                  "located_by_survey",
+                  "verified_by_utility_owner",
+                  "not_present_confirmed"
+                ]
+              },
+              "location_reference": {
+                "type": "string"
+              },
+              "depth_or_level": {
+                "type": "string"
+              },
+              "owner_or_operator": {
+                "type": "string"
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/evidence"
+                }
+              },
+              "notes": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "design_inputs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/design_input"
+      }
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "professional_review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "required_before_foundation_design",
+        "required_before_construction_documentation",
+        "decision"
+      ],
+      "properties": {
+        "required_before_foundation_design": {
+          "const": true
+        },
+        "required_before_construction_documentation": {
+          "const": true
+        },
+        "decision": {
+          "enum": [
+            "not_reviewed",
+            "incomplete",
+            "additional_work_required",
+            "accepted_as_design_basis",
+            "rejected"
+          ]
+        },
+        "reviewer_roles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "reviewed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "$defs": {
+    "jurisdiction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "country",
+        "region",
+        "municipality"
+      ],
+      "properties": {
+        "country": {
+          "type": "string"
+        },
+        "region": {
+          "type": "string"
+        },
+        "municipality": {
+          "type": "string"
+        },
+        "parcel_id": {
+          "type": "string"
+        },
+        "cadastral_district": {
+          "type": "string"
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "reference",
+        "checked_at",
+        "status"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "licensed_survey",
+            "geotechnical_report",
+            "laboratory_report",
+            "official_cadastral_record",
+            "utility_owner_record",
+            "official_hazard_map",
+            "environmental_report",
+            "historical_record",
+            "user_provided",
+            "field_observation",
+            "other"
+          ]
+        },
+        "reference": {
+          "type": "string",
+          "minLength": 1
+        },
+        "publisher": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "checked_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "document_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "status": {
+          "enum": [
+            "unknown",
+            "requires_review",
+            "manually_reviewed",
+            "professionally_verified",
+            "superseded"
+          ]
+        }
+      }
+    },
+    "deliverable": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "status"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "boundary_survey",
+            "topographic_survey",
+            "site_plan_base",
+            "building_survey",
+            "setting_out_plan",
+            "control_point_schedule",
+            "orthophoto",
+            "point_cloud",
+            "other"
+          ]
+        },
+        "status": {
+          "enum": [
+            "planned",
+            "requested",
+            "received",
+            "reviewed",
+            "superseded"
+          ]
+        },
+        "reference": {
+          "type": "string"
+        },
+        "scale": {
+          "type": "string"
+        },
+        "file_ref": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        }
+      }
+    },
+    "measurement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "topic",
+        "value_status"
+      ],
+      "properties": {
+        "topic": {
+          "type": "string"
+        },
+        "value": {
+          "type": [
+            "number",
+            "string",
+            "null"
+          ]
+        },
+        "unit": {
+          "type": "string"
+        },
+        "value_status": {
+          "enum": [
+            "unknown",
+            "indicative",
+            "surveyed",
+            "professionally_verified"
+          ]
+        },
+        "elevation_datum": {
+          "type": "string"
+        },
+        "location_ref": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        }
+      }
+    },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "topic",
+        "statement",
+        "status"
+      ],
+      "properties": {
+        "topic": {
+          "type": "string"
+        },
+        "statement": {
+          "type": "string"
+        },
+        "value": {
+          "type": [
+            "number",
+            "string",
+            "boolean",
+            "null"
+          ]
+        },
+        "unit": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "unknown",
+            "indicative",
+            "reported",
+            "requires_review",
+            "professionally_verified",
+            "not_applicable"
+          ]
+        },
+        "depth_m": {
+          "type": "number"
+        },
+        "location_ref": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "design_input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "topic",
+        "value_status",
+        "design_consequence"
+      ],
+      "properties": {
+        "topic": {
+          "enum": [
+            "site_levels_and_grading",
+            "foundation_type_and_level",
+            "bearing_and_settlement",
+            "excavation_and_retaining",
+            "groundwater_and_waterproofing",
+            "infiltration_and_drainage",
+            "contamination_and_soil_disposal",
+            "utility_connection_and_conflicts",
+            "access_and_vehicle_levels",
+            "existing_tree_or_heritage_protection",
+            "other"
+          ]
+        },
+        "value_status": {
+          "enum": [
+            "unknown",
+            "preliminary",
+            "reported",
+            "professionally_verified"
+          ]
+        },
+        "design_consequence": {
+          "type": "string"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "responsible_role": {
+          "type": "string"
+        },
+        "open_issue": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
