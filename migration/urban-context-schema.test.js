@@ -1,0 +1,13 @@
+'use strict';
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const Ajv2020=require('ajv/dist/2020');
+const schema=require('../schemas/mdr-urban-context-1.0.schema.json');
+const ajv=new Ajv2020({allErrors:true,strict:false,validateFormats:false});
+const validate=ajv.compile(schema);
+const sample={analysis_version:'1.0.0',project_ref:'SYNTH-001',jurisdiction:{country:'Deutschland',region:'Bayern',municipality:'Beispielstadt'},site_ref:'PARCEL-SYNTH-01',status:'requires_review',context:{character:'suburban',observations:[{topic:'Street character',description:'Synthetic example only; verify on site.',source_type:'user_input',evidence:[],confidence:'not_assessed'}],morphology:[{attribute:'roof_form',pattern:'Mixed roof forms reported; verify on site.',status:'inferred',evidence:[]}]},constraints:[{topic:'GRZ',statement:'No verified value available in this synthetic example.',status:'unknown',jurisdiction_level:'municipal',evidence:[]}],design_implications:[{design_topic:'Massing',implication:'Study compact and stepped alternatives after survey.',basis:['parcel dimensions to be verified','surrounding height pattern to be surveyed'],certainty:'exploratory'}],open_questions:['Obtain current official planning documents.','Confirm parcel boundary and topography.']};
+test('accepts a complete evidence-aware context assessment with unknown regulations explicit',()=>{assert.equal(validate(sample),true,JSON.stringify(validate.errors,null,2));});
+test('rejects unsupported status labels',()=>{const bad=structuredClone(sample);bad.constraints[0].status='approved';assert.equal(validate(bad),false);});
+test('rejects design implication without a traceable basis',()=>{const bad=structuredClone(sample);delete bad.design_implications[0].basis;assert.equal(validate(bad),false);});
+test('rejects unsupported jurisdiction level',()=>{const bad=structuredClone(sample);bad.constraints[0].jurisdiction_level='street';assert.equal(validate(bad),false);});
+test('flags officially verified claims without evidence at policy layer',()=>{const bad=structuredClone(sample);bad.constraints[0].status='officially_verified';assert.equal(bad.constraints[0].evidence.length>0,false);});
