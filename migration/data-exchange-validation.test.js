@@ -123,8 +123,7 @@ test('Data Exchange carries geodetic and geotechnical investigation records with
   design_inputs:[{topic:'foundation_type_and_level',value_status:'unknown',design_consequence:'Do not select foundation before geotechnical review.'}],
   open_questions:['Obtain geotechnical report.'],
   professional_review:{required_before_foundation_design:true,required_before_construction_documentation:true,decision:'incomplete',reviewer_roles:['Surveyor','Geotechnical engineer']},
-  limitations:['Synthetic fixture only; not a design basis.']
- };
+  limitations:['Synthetic fixture only; not a design basis.'],\n  request_packages:[{id:'REQ-GEO-EXCHANGE-001',discipline:'geodetic_survey',status:'ready_for_issue',purpose:'Prepare the survey basis for synthetic concept studies.',scope_items:['Survey parcel features and terrain levels.'],site_information_status:'partial',technical_basis_status:'jurisdiction_review_required',technical_basis_refs:[],deliverables:['Topographic survey plan with coordinate and height references.'],provider_requirements:['Qualified surveyor'],provider_questions:['Confirm suitable survey control and accuracy.'],exclusions:['No legal boundary determination unless commissioned.'],commercial_status:'not_requested'}]\n };
  const before=JSON.stringify(project);
  const validate=validator();
  assert.equal(validate(pack),true,JSON.stringify(validate.errors,null,2));
