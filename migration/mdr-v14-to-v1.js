@@ -45,6 +45,34 @@ function migrateV14(input, options = {}) {
   const old = wrapped ? raw.state : raw;
   const fields = asRecord(old.fields);
   const address = asRecord(old.address);
+  // Mirror the legacy loader's two known historical Grundstück layouts.
+  // Keep the original raw payload untouched under legacy.mdrBrief.
+  const legacySite4 = String(fields.site4 || '').toLowerCase();
+  if (legacySite4.includes('straße') || legacySite4.includes('str.')) {
+    fields.site0 = fields.site0 || 'Deutschland';
+    fields.site1 = fields.site1 || 'Bayern';
+    fields.site2 = fields.site2 || address.postcode || '';
+    fields.site3 = fields.site3 || address.city || '';
+    fields.site4 = fields.site3 || address.city || '';
+    fields.site5 = fields.site4 === fields.site3 ? String(old.fields.site4 || '') : String(old.fields.site4 || '');
+    fields.site6 = old.fields.site5 || '';
+    fields.site7 = old.fields.site6 || '';
+    fields.site8 = old.fields.site7 || '';
+    fields.site9 = old.fields.site8 || '';
+    fields.site10 = old.fields.site9 || '';
+    fields.site11 = old.fields.site10 || '';
+  } else if (fields.site0 === 'Bayern' || String(fields.site1 || '').toLowerCase().includes('straße')) {
+    const original = asRecord(old.fields);
+    fields.site0 = 'Deutschland';
+    fields.site1 = 'Bayern';
+    fields.site2 = original.site9 || address.postcode || '';
+    fields.site3 = original.site3 || address.city || '';
+    fields.site4 = fields.site3;
+    fields.site5 = address.street || '';
+    fields.site6 = address.number || '';
+    fields.site9 = original.site6 || '';
+    fields.site10 = '';
+  }
   const clientOld = asRecord(old.client);
   const requirements = [];
   const conflicts = [];
@@ -98,8 +126,11 @@ function migrateV14(input, options = {}) {
   if (hasValue(fields.site11)) site.constraints.setbacks = { value: clone(fields.site11), status: 'requires_review' };
 
   const geo = asRecord(old.geo);
-  if (hasValue(geo.lat)) site.location.latitude = geo.lat;
-  if (hasValue(geo.lon)) site.location.longitude = geo.lon;
+  const latitude = numericValue(geo.lat), longitude = numericValue(geo.lon);
+  if (latitude !== null && latitude >= -90 && latitude <= 90) site.location.latitude = latitude;
+  else if (hasValue(geo.lat)) warnings.push({ path:'site.location.latitude', legacy_value:clone(geo.lat), reason:'Invalid latitude; retained in legacy snapshot.' });
+  if (longitude !== null && longitude >= -180 && longitude <= 180) site.location.longitude = longitude;
+  else if (hasValue(geo.lon)) warnings.push({ path:'site.location.longitude', legacy_value:clone(geo.lon), reason:'Invalid longitude; retained in legacy snapshot.' });
   if (site.location.latitude !== undefined || site.location.longitude !== undefined) {
     site.location.status = 'geocoded_unverified';
     site.location.origin = 'legacy_user_or_geocoder_input';
