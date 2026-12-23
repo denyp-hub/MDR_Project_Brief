@@ -1,0 +1,221 @@
+{
+  "version": "1.4",
+  "lang": 0,
+  "fields": {
+    "site0": "Deutschland",
+    "site1": "Bayern",
+    "site2": "85598",
+    "site3": "Vaterstetten",
+    "site4": "Vaterstetten",
+    "site5": "Karl-Böhm-Straße",
+    "site6": "164",
+    "site7": "",
+    "site8": "",
+    "site9": "856",
+    "site10": "Ungeprüft",
+    "site11": "",
+    "house0": "Einfamilienhaus",
+    "house1": "2",
+    "house2": "Massivbau",
+    "house3": "Ziegel",
+    "house4": "Ziegel",
+    "house5": "WDVS",
+    "house6": "Mineralwolle",
+    "house7": "Putz",
+    "house8": "Gipsputz",
+    "house9": "Satteldach",
+    "house10": "Holzdachstuhl",
+    "house11": "35",
+    "house12": "Dachziegel",
+    "house13": "Mineralwolle",
+    "house14": "Dachrinne",
+    "house15": "3-fach",
+    "house16": "Kunststoff",
+    "house17": "Raffstore",
+    "house18": "Estrich",
+    "house19": "Nein",
+    "house20": "Ja",
+    "interior0": "Modern",
+    "interior1": "Parkett",
+    "interior2": "LED",
+    "interior3": "2700",
+    "interior4": "Einbaumöbel",
+    "tga0": "Wärmepumpe",
+    "tga1": "Fußbodenheizung",
+    "tga2": "Speicher",
+    "tga3": "Öffentlich",
+    "tga4": "Kanal",
+    "tga5": "Standard",
+    "tga6": "Kontrollierte Lüftung",
+    "tga7": "Nein",
+    "tga8": "Nach Bedarf",
+    "tga9": "PV",
+    "knx0": "KNX",
+    "knx1": "Lichtszenen",
+    "knx2": "Raffstore",
+    "knx3": "Heizung",
+    "knx4": "Alarm",
+    "knx5": "Visualisierung",
+    "garden0": "Modern",
+    "garden1": "25",
+    "garden2": "Einheimisch",
+    "garden3": "Automatisch",
+    "garden4": "LED",
+    "budget0": "650000",
+    "budget1": "10",
+    "services0": [
+      "LPH 1",
+      "LPH 2"
+    ],
+    "services1": [
+      "Grundrisse",
+      "Schnitte"
+    ],
+    "services2": [
+      "BIM"
+    ],
+    "services3": [
+      "3D"
+    ],
+    "services4": [
+      "Projektbegleitung"
+    ]
+  },
+  "address": {
+    "district": "Ebersberg",
+    "postcode": "85598",
+    "street": "Karl-Böhm-Straße",
+    "number": "164",
+    "city": "Vaterstetten",
+    "municipality": "Vaterstetten",
+    "country": "Deutschland",
+    "state": "Bayern"
+  },
+  "rooms": [
+    [
+      "EG",
+      "Wohnen",
+      35
+    ],
+    [
+      "EG",
+      "Küche",
+      18
+    ],
+    [
+      "OG",
+      "Schlafen",
+      20
+    ]
+  ],
+  "roomLevels": {
+    "KG": false,
+    "EG": true,
+    "OG": true,
+    "DG": false
+  },
+  "plan": {
+    "w": 23,
+    "h": 38,
+    "n": 5.6,
+    "s": 5.6,
+    "e": 5.6,
+    "l": 5.6,
+    "hw": 10,
+    "hh": 14,
+    "gw": 6,
+    "gh": 7
+  },
+  "geo": {
+    "lat": 48.105,
+    "lon": 11.775
+  },
+  "rules": {
+    "GRZ": {
+      "value": "0.4",
+      "source": "B-Plan (Beispiel)",
+      "date": "2026-12-23",
+      "status": "pending"
+    }
+  },
+  "client": {
+    "name": "Demo Client",
+    "profession": "Architect",
+    "workplace": "Architecture",
+    "workMode": "Hybrid",
+    "workplaceAtHome": "Ja",
+    "household": "2 adults",
+    "childrenAges": "not specified",
+    "relatives": "",
+    "pets": "No",
+    "futureNeeds": "Flexible room",
+    "hobbies": "Cycling",
+    "sports": "Swimming",
+    "creative": "Music",
+    "outdoor": "Garden",
+    "hosting": "Occasional",
+    "dailyRoutine": "Home office",
+    "privacy": "Separate work area",
+    "quiet": "Acoustic comfort",
+    "accessibility": "Step-free entrance"
+  },
+  "safety": {
+    "use": "Residential",
+    "class": "GK 1 (example)",
+    "floors": "2",
+    "height": "7",
+    "occupants": "4",
+    "special": "Zu prüfen",
+    "fireConcept": true,
+    "compartments": true,
+    "structure": false,
+    "garageSeparation": true,
+    "plantRoom": false,
+    "smokeControl": true,
+    "alarms": true,
+    "extinguishers": true,
+    "garageDoor": "Review required",
+    "plantDoor": "",
+    "otherFireDoors": "",
+    "escapePrimary": true,
+    "escapeSecondary": false,
+    "stairs": true,
+    "rescueWindows": true,
+    "clearRoutes": true,
+    "emergencyLighting": false,
+    "fireAccess": true,
+    "fireRoute": true,
+    "fireSetup": false,
+    "hydrant": false,
+    "accessGate": true,
+    "addressVisible": true,
+    "stepFree": true,
+    "accessibleExit": true,
+    "refuge": false,
+    "evacChair": false,
+    "visualAlarm": false,
+    "tactile": false,
+    "assembly": true,
+    "evacNotes": "Example only"
+  },
+  "standardChecks": {
+    "Deutschland_0": true,
+    "Deutschland_1": false
+  },
+  "costs": {
+    "300": 260000,
+    "400": 85000,
+    "500": 25000
+  },
+  "hoai": {
+    "1": true,
+    "2": true,
+    "3": false,
+    "4": false,
+    "5": false,
+    "6": false,
+    "7": false,
+    "8": false,
+    "9": false
+  }
+}
