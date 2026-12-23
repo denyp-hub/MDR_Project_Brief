@@ -10,9 +10,10 @@ const urbanSchema = require('../schemas/mdr-urban-context-1.0.schema.json');
 const conceptSchema = require('../schemas/mdr-architectural-concept-1.0.schema.json');
 const raumprogrammSchema = require('../schemas/mdr-raumprogramm-1.0.schema.json');
 const engineeringSchema = require('../schemas/mdr-design-engineering-1.0.schema.json');
+const investigationsSchema = require('../schemas/mdr-site-investigations-1.0.schema.json');
 const fixture = JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures','v1.4-synthetic-project.json'),'utf8'));
 const { migrateV14 } = require('./mdr-v14-to-v1');
-function validator(){ const ajv=new Ajv2020({allErrors:true,strict:false,validateFormats:false}); ajv.addSchema(projectSchema); ajv.addSchema(urbanSchema); ajv.addSchema(conceptSchema); ajv.addSchema(raumprogrammSchema); ajv.addSchema(engineeringSchema); return ajv.compile(exchangeSchema); }
+function validator(){ const ajv=new Ajv2020({allErrors:true,strict:false,validateFormats:false}); ajv.addSchema(projectSchema); ajv.addSchema(urbanSchema); ajv.addSchema(conceptSchema); ajv.addSchema(raumprogrammSchema); ajv.addSchema(engineeringSchema); ajv.addSchema(investigationsSchema); return ajv.compile(exchangeSchema); }
 function packageFor(project){ return {exchange_version:'1.0.0',package_id:'mdr-pkg-synthetic-0001',created_at:'2026-12-23T12:00:00Z',producer:{id:'mdr-project-brief',version:'1.4.0'},consumer:{id:'mdr-intelligence-engine',version:'1.0.0'},payload:{media_type:'application/vnd.mdr.project+json',schema_uri:'https://denyp-hub.github.io/MDR_Project_Brief/schemas/mdr-project-1.0.schema.json',project},transfer_policy:{mode:'copy',source_is_immutable:true,requires_recipient_validation:true,contains_legacy_snapshot:true,excluded_paths:[],notes:['Synthetic CI fixture only']}}; }
 test('Data Exchange 1.0 envelope accepts a migrated canonical project',()=>{ const project=migrateV14(fixture); const validate=validator(); const pack=packageFor(project); assert.equal(validate(pack),true,JSON.stringify(validate.errors,null,2)); });
 test('Data Exchange rejects unsupported major versions and mutable source policy',()=>{ const project=migrateV14(fixture); const validate=validator(); const badVersion=packageFor(project); badVersion.exchange_version='2.0.0'; assert.equal(validate(badVersion),false); const mutable=packageFor(project); mutable.transfer_policy.source_is_immutable=false; assert.equal(validate(mutable),false); });
@@ -100,6 +101,29 @@ test('Data Exchange carries Design and Engineering coordination with source proj
   energy_lifecycle:{status:'unknown',topics:['thermal_envelope'],notes:[]},open_questions:['Obtain geotechnical report.'],
   professional_review:{required_before_construction_documentation:true,decision:'not_reviewed',reviewer_roles:['Architect','Structural engineer']},
   limitations:['Synthetic fixture only; no engineering compliance determination.']
+ };
+ const before=JSON.stringify(project);
+ const validate=validator();
+ assert.equal(validate(pack),true,JSON.stringify(validate.errors,null,2));
+ assert.equal(JSON.stringify(project),before);
+});
+
+
+test('Data Exchange carries geodetic and geotechnical investigation records without mutating source project',()=>{
+ const project=migrateV14(fixture);
+ const pack=packageFor(project);
+ pack.payload.site_investigations={
+  investigation_version:'1.0.0',project_ref:'SYNTH-001',site_ref:'SITE-SYNTH-01',
+  jurisdiction:{country:'Deutschland',region:'Bayern',municipality:'Beispielstadt'},status:'review_required',
+  survey:{status:'report_received',coordinate_reference_status:'official_reference_confirmed',units:'m',boundary_status:'boundary_surveyed',deliverables:[{type:'topographic_survey',status:'received',reference:'SYNTH-SURVEY'}],features:['property_boundaries','topographic_levels'],measurements:[]},
+  ground_conditions:{status:'report_pending',investigation_methods:['boreholes'],findings:[],topics:['soil_layers'],foundation_recommendations:[],limitations:['Await report review.']},
+  water_conditions:{status:'not_assessed',findings:[],topics:[]},
+  environmental_conditions:{status:'not_assessed',findings:[],topics:[]},
+  utilities_and_existing_assets:{status:'records_requested',assets:[]},
+  design_inputs:[{topic:'foundation_type_and_level',value_status:'unknown',design_consequence:'Do not select foundation before geotechnical review.'}],
+  open_questions:['Obtain geotechnical report.'],
+  professional_review:{required_before_foundation_design:true,required_before_construction_documentation:true,decision:'incomplete',reviewer_roles:['Surveyor','Geotechnical engineer']},
+  limitations:['Synthetic fixture only; not a design basis.']
  };
  const before=JSON.stringify(project);
  const validate=validator();
