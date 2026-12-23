@@ -7,6 +7,7 @@ const Ajv2020 = require('ajv/dist/2020');
 const projectSchema = require('../schemas/mdr-project-1.0.schema.json');
 const exchangeSchema = require('../schemas/mdr-data-exchange-1.0.schema.json');
 const urbanSchema = require('../schemas/mdr-urban-context-1.0.schema.json');
+const urbanSchema = require('../schemas/mdr-urban-context-1.0.schema.json');
 const fixture = JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures','v1.4-synthetic-project.json'),'utf8'));
 const { migrateV14 } = require('./mdr-v14-to-v1');
 function validator(){ const ajv=new Ajv2020({allErrors:true,strict:false,validateFormats:false}); ajv.addSchema(projectSchema); ajv.addSchema(urbanSchema); return ajv.compile(exchangeSchema); }
@@ -26,6 +27,22 @@ test('Data Exchange can carry a separately validated Urban Context assessment',(
   constraints:[{topic:'GRZ',statement:'No verified value available.',status:'unknown',jurisdiction_level:'municipal',evidence:[]}],
   design_implications:[{design_topic:'Massing',implication:'Study alternatives after survey.',basis:['site dimensions pending'],certainty:'exploratory'}],
   open_questions:['Obtain current planning documents.']
+ };
+ const validate=validator();
+ assert.equal(validate(pack),true,JSON.stringify(validate.errors,null,2));
+});
+
+test('Data Exchange carries an evidence-aware Urban Context assessment',()=>{
+ const project=migrateV14(fixture);
+ const pack=packageFor(project);
+ pack.payload.urban_context={
+  analysis_version:'1.0.0',project_ref:'SYNTH-001',
+  jurisdiction:{country:'Deutschland',region:'Bayern',municipality:'Beispielstadt'},
+  site_ref:'PARCEL-SYNTH-01',status:'requires_review',
+  context:{character:'suburban',observations:[{topic:'Street character',description:'Synthetic fixture; verify on site.',source_type:'user_input',confidence:'not_assessed',evidence:[]}]},
+  constraints:[{topic:'GRZ',statement:'No verified value available.',status:'unknown',jurisdiction_level:'municipal',evidence:[]}],
+  design_implications:[{design_topic:'Massing',implication:'Study alternatives after survey.',basis:['parcel dimensions pending'],certainty:'exploratory'}],
+  open_questions:['Obtain official planning documents.']
  };
  const validate=validator();
  assert.equal(validate(pack),true,JSON.stringify(validate.errors,null,2));
