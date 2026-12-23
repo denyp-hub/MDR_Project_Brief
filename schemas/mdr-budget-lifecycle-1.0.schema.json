@@ -1,0 +1,669 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://denyp-hub.github.io/MDR_Project_Brief/schemas/mdr-budget-lifecycle-1.0.schema.json",
+  "title": "MDR Budget & Lifecycle Intelligence",
+  "description": "Evidence-aware preliminary cost planning and whole-life cost coordination. Estimates are not quotations or tender prices.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "module_version",
+    "project_ref",
+    "currency",
+    "jurisdiction",
+    "status",
+    "cost_basis",
+    "capital_costs",
+    "operational_costs",
+    "replacement_cycles",
+    "scenarios",
+    "lifecycle_summary",
+    "client_summary",
+    "open_questions",
+    "professional_review",
+    "limitations"
+  ],
+  "properties": {
+    "module_version": {
+      "const": "1.0.0"
+    },
+    "project_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "jurisdiction": {
+      "$ref": "#/$defs/jurisdiction"
+    },
+    "status": {
+      "enum": [
+        "not_started",
+        "brief_only",
+        "preliminary_estimate",
+        "quantity_based_estimate",
+        "professionally_reviewed",
+        "tendered",
+        "actual_costs_recorded"
+      ]
+    },
+    "cost_basis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "estimate_stage",
+        "price_date",
+        "area_basis_m2",
+        "area_basis_status",
+        "source_refs",
+        "assumptions"
+      ],
+      "properties": {
+        "estimate_stage": {
+          "enum": [
+            "early_concept",
+            "concept_design",
+            "developed_design",
+            "technical_design",
+            "tender",
+            "construction",
+            "in_use"
+          ]
+        },
+        "price_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "area_basis_m2": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "area_basis_status": {
+          "enum": [
+            "unknown",
+            "client_provided",
+            "measured",
+            "professionally_verified"
+          ]
+        },
+        "cost_region": {
+          "type": "string"
+        },
+        "tax_treatment": {
+          "enum": [
+            "included",
+            "excluded",
+            "not_assessed",
+            "mixed"
+          ]
+        },
+        "price_level_ref": {
+          "type": "string"
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "exclusions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "capital_costs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/cost_item"
+      }
+    },
+    "operational_costs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/operational_cost"
+      }
+    },
+    "replacement_cycles": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/replacement"
+      }
+    },
+    "scenarios": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/scenario"
+      }
+    },
+    "lifecycle_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "analysis_period_years",
+        "discount_rate_status",
+        "discount_rate",
+        "inflation_basis",
+        "status",
+        "included_categories"
+      ],
+      "properties": {
+        "analysis_period_years": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "discount_rate_status": {
+          "enum": [
+            "not_set",
+            "client_assumption",
+            "official_basis",
+            "professionally_reviewed"
+          ]
+        },
+        "discount_rate": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "inflation_basis": {
+          "enum": [
+            "not_modelled",
+            "constant_real_prices",
+            "nominal_escalation",
+            "scenario_based"
+          ]
+        },
+        "status": {
+          "enum": [
+            "not_calculated",
+            "indicative",
+            "calculated",
+            "professionally_reviewed"
+          ]
+        },
+        "included_categories": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "initial_construction",
+              "energy",
+              "water",
+              "maintenance",
+              "cleaning",
+              "insurance",
+              "inspection",
+              "replacement",
+              "refurbishment",
+              "end_of_life",
+              "residual_value"
+            ]
+          }
+        },
+        "present_value_total": {
+          "type": "number",
+          "minimum": 0
+        },
+        "undiscounted_total": {
+          "type": "number",
+          "minimum": 0
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "client_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "estimate_reliability",
+        "what_is_included",
+        "what_is_excluded",
+        "key_cost_drivers",
+        "next_steps"
+      ],
+      "properties": {
+        "estimate_reliability": {
+          "enum": [
+            "illustrative_only",
+            "low",
+            "medium",
+            "high",
+            "professionally_reviewed"
+          ]
+        },
+        "headline_range": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "low",
+            "high"
+          ],
+          "properties": {
+            "low": {
+              "type": "number",
+              "minimum": 0
+            },
+            "high": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        },
+        "what_is_included": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "what_is_excluded": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "key_cost_drivers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "next_steps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "disclaimer": {
+          "type": "string"
+        }
+      }
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "professional_review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "required_before_budget_commitment",
+        "decision"
+      ],
+      "properties": {
+        "required_before_budget_commitment": {
+          "const": true
+        },
+        "decision": {
+          "enum": [
+            "not_reviewed",
+            "incomplete",
+            "revise",
+            "accepted_for_next_stage",
+            "rejected"
+          ]
+        },
+        "reviewer_roles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "reviewed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "$defs": {
+    "jurisdiction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "country",
+        "region",
+        "municipality"
+      ],
+      "properties": {
+        "country": {
+          "type": "string"
+        },
+        "region": {
+          "type": "string"
+        },
+        "municipality": {
+          "type": "string"
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reference",
+        "status"
+      ],
+      "properties": {
+        "reference": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "official_statistics",
+            "published_cost_index",
+            "supplier_quote",
+            "contractor_quote",
+            "invoice",
+            "quantity_takeoff",
+            "energy_model",
+            "client_input",
+            "professional_estimate",
+            "other"
+          ]
+        },
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "publisher": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "unverified",
+            "review_required",
+            "reviewed",
+            "professionally_verified",
+            "superseded"
+          ]
+        }
+      }
+    },
+    "cost_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "category",
+        "description",
+        "status",
+        "evidence",
+        "assumptions"
+      ],
+      "properties": {
+        "category": {
+          "enum": [
+            "site_purchase",
+            "surveys_and_investigations",
+            "site_preparation",
+            "earthworks",
+            "foundations",
+            "structure",
+            "envelope",
+            "roof",
+            "windows_and_doors",
+            "interior_finishes",
+            "building_services",
+            "fire_and_accessibility",
+            "landscape_and_external_works",
+            "professional_fees",
+            "permits_and_charges",
+            "contingency",
+            "tax",
+            "other"
+          ]
+        },
+        "description": {
+          "type": "string"
+        },
+        "quantity": {
+          "type": "number",
+          "minimum": 0
+        },
+        "unit": {
+          "type": "string"
+        },
+        "unit_rate": {
+          "type": "number",
+          "minimum": 0
+        },
+        "amount": {
+          "type": "number",
+          "minimum": 0
+        },
+        "status": {
+          "enum": [
+            "unknown",
+            "allowance",
+            "benchmark",
+            "quoted",
+            "measured",
+            "contracted",
+            "actual"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "exclusions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "operational_cost": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "category",
+        "period",
+        "status",
+        "evidence"
+      ],
+      "properties": {
+        "category": {
+          "enum": [
+            "heating",
+            "cooling",
+            "electricity",
+            "water_and_sewer",
+            "maintenance",
+            "inspection",
+            "cleaning",
+            "insurance",
+            "property_charges",
+            "other"
+          ]
+        },
+        "period": {
+          "enum": [
+            "monthly",
+            "annual",
+            "per_event"
+          ]
+        },
+        "amount": {
+          "type": "number",
+          "minimum": 0
+        },
+        "unit": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "unknown",
+            "estimated",
+            "modelled",
+            "invoice_based",
+            "professionally_reviewed"
+          ]
+        },
+        "consumption_quantity": {
+          "type": "number",
+          "minimum": 0
+        },
+        "consumption_unit": {
+          "type": "string"
+        },
+        "tariff_basis": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "replacement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "element",
+        "status",
+        "evidence"
+      ],
+      "properties": {
+        "element": {
+          "type": "string"
+        },
+        "expected_service_life_years": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "replacement_cost": {
+          "type": "number",
+          "minimum": 0
+        },
+        "maintenance_interval_years": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "status": {
+          "enum": [
+            "unknown",
+            "indicative",
+            "manufacturer_data",
+            "professionally_reviewed"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "scenario": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scenario_id",
+        "title",
+        "description",
+        "status",
+        "assumptions"
+      ],
+      "properties": {
+        "scenario_id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "illustrative",
+            "calculated",
+            "professionally_reviewed"
+          ]
+        },
+        "capital_cost_total": {
+          "type": "number",
+          "minimum": 0
+        },
+        "annual_operating_cost_total": {
+          "type": "number",
+          "minimum": 0
+        },
+        "lifecycle_cost_total": {
+          "type": "number",
+          "minimum": 0
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "advantages": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "tradeoffs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
