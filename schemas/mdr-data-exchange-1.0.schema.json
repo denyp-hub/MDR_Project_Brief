@@ -72,6 +72,9 @@
         },
         "project_lifecycle": {
           "$ref": "mdr-project-lifecycle-1.0.schema.json"
+        },
+        "project_manager": {
+          "$ref": "mdr-project-manager-1.0.schema.json"
         }
       }
     },
@@ -151,7 +154,8 @@
             "mdr-intelligence-engine",
             "mdr-arh-lab",
             "mdr-presentation",
-            "mdr-project-lifecycle"
+            "mdr-project-lifecycle",
+            "mdr-project-manager"
           ]
         },
         "version": {
