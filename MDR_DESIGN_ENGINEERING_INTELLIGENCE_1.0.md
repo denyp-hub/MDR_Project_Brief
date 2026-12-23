@@ -81,3 +81,16 @@ Treat capillary moisture transport as a distinct design topic, not as a synonym 
 - compatibility of masonry, insulation, render and finishes with moisture exposure;
 - salts and moisture transport in existing buildings before remedial specification.
 A drainage layer does not automatically replace waterproofing or a capillary break. Do not prescribe a universal granular layer, membrane, product or thickness. Select the assembly from site evidence, exposure conditions, building use, manufacturer data and competent design review. Record the source, continuity detail, interface owner and verification status.
+
+
+## 13. Mould prevention and moisture-safe building design
+
+Mould prevention is a design and building-physics requirement, not merely a cleaning or occupant-instruction issue. Coordinate:
+- moisture protection from ground, capillary rise, rain and plumbing leaks;
+- continuous damp-proofing and waterproofing at slab, foundation, wall and opening interfaces;
+- thermal-bridge reduction and adequate internal surface temperatures;
+- airtightness together with a suitable, usable ventilation concept;
+- construction moisture management, drying times and moisture-safe sequencing;
+- hygrothermal compatibility of insulation, masonry, render, coatings and interior finishes;
+- inspection and maintenance access at vulnerable junctions.
+For existing buildings, require cause-led diagnosis before remediation: map visible damage, investigate leaks and rising damp, assess surface condensation/thermal bridges, and review ventilation and indoor moisture loads. Do not automatically attribute mould to occupant behaviour or prescribe ventilation alone where a building defect may be present. Mould removal without moisture-source correction is not a complete remediation strategy. Specialist assessment is required where extent, hidden growth, contaminated materials or occupant exposure makes it appropriate.
