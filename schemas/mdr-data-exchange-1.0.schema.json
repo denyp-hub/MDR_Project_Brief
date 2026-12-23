@@ -54,6 +54,9 @@
         },
         "architectural_concept": {
           "$ref": "mdr-architectural-concept-1.0.schema.json"
+        },
+        "raumprogramm": {
+          "$ref": "mdr-raumprogramm-1.0.schema.json"
         }
       }
     },
