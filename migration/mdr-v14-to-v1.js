@@ -50,6 +50,7 @@ function migrateV14(input, options = {}) {
   const conflicts = [];
   const evidence = [];
   const decisions = [];
+  const warnings = [];
 
   const fieldAddress = {
     country: pick(fields, 'site0'), region: pick(fields, 'site1'), postal_code: pick(fields, 'site2'),
