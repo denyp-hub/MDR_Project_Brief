@@ -62,3 +62,37 @@ test('rejects invalid input and accepts export wrapper', () => {
   assert.equal(out.site.address.postal_code,'12345');
   assert.equal(out.source_format,'1.4');
 });
+
+
+test('normalizes numeric strings and decimal commas without changing legacy snapshot', () => {
+  const input = {
+    fields:{site9:'800,5'},
+    plan:{w:'20,25',h:'40',n:'3.5'},
+    rooms:[['EG','Living', '24,75']]
+  };
+  const out = migrateV14(input);
+  assert.equal(out.site.area.value,800.5);
+  assert.equal(out.site.geometry.inputs.plot_width_m,20.25);
+  assert.equal(out.site.geometry.inputs.plot_depth_m,40);
+  assert.equal(out.raumprogramm.rooms[0].area,24.75);
+  assert.equal(out.legacy.mdrBrief.fields.site9,'800,5');
+});
+
+test('does not turn malformed or negative numeric values into zero', () => {
+  const out = migrateV14({
+    fields:{site9:'unknown'},
+    plan:{w:'not a number',n:'-2'},
+    rooms:[['EG','Living','NaN']]
+  });
+  assert.equal(out.site.area.value,undefined);
+  assert.equal(out.site.geometry.inputs.plot_width_m,undefined);
+  assert.equal(out.site.geometry.inputs.setback_north_m,undefined);
+  assert.equal(out.raumprogramm.rooms[0].area,undefined);
+  assert.equal(out.migration_report.warnings.length,4);
+  assert.equal(out.legacy.mdrBrief.fields.site9,'unknown');
+});
+
+test('activities are emitted in the canonical string-array format', () => {
+  const out=migrateV14({client:{hobbies:'Cycling',sports:'Swimming'}});
+  assert.deepEqual(out.client.activities,['Cycling','Swimming']);
+});
