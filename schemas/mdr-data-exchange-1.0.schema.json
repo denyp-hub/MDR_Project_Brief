@@ -48,6 +48,9 @@
         },
         "project": {
           "$ref": "mdr-project-1.0.schema.json"
+        },
+        "urban_context": {
+          "$ref": "mdr-urban-context-1.0.schema.json"
         }
       }
     },
