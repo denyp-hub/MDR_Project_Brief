@@ -12,9 +12,10 @@ const raumprogrammSchema = require('../schemas/mdr-raumprogramm-1.0.schema.json'
 const engineeringSchema = require('../schemas/mdr-design-engineering-1.0.schema.json');
 const investigationsSchema = require('../schemas/mdr-site-investigations-1.0.schema.json');
 const moistureHealthSchema = require('../schemas/mdr-moisture-health-1.0.schema.json');
+const budgetLifecycleSchema = require('../schemas/mdr-budget-lifecycle-1.0.schema.json');
 const fixture = JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures','v1.4-synthetic-project.json'),'utf8'));
 const { migrateV14 } = require('./mdr-v14-to-v1');
-function validator(){ const ajv=new Ajv2020({allErrors:true,strict:false,validateFormats:false}); ajv.addSchema(projectSchema); ajv.addSchema(urbanSchema); ajv.addSchema(conceptSchema); ajv.addSchema(raumprogrammSchema); ajv.addSchema(engineeringSchema); ajv.addSchema(investigationsSchema); ajv.addSchema(moistureHealthSchema); return ajv.compile(exchangeSchema); }
+function validator(){ const ajv=new Ajv2020({allErrors:true,strict:false,validateFormats:false}); ajv.addSchema(projectSchema); ajv.addSchema(urbanSchema); ajv.addSchema(conceptSchema); ajv.addSchema(raumprogrammSchema); ajv.addSchema(engineeringSchema); ajv.addSchema(investigationsSchema); ajv.addSchema(moistureHealthSchema); ajv.addSchema(budgetLifecycleSchema); return ajv.compile(exchangeSchema); }
 function packageFor(project){ return {exchange_version:'1.0.0',package_id:'mdr-pkg-synthetic-0001',created_at:'2026-12-23T12:00:00Z',producer:{id:'mdr-project-brief',version:'1.4.0'},consumer:{id:'mdr-intelligence-engine',version:'1.0.0'},payload:{media_type:'application/vnd.mdr.project+json',schema_uri:'https://denyp-hub.github.io/MDR_Project_Brief/schemas/mdr-project-1.0.schema.json',project},transfer_policy:{mode:'copy',source_is_immutable:true,requires_recipient_validation:true,contains_legacy_snapshot:true,excluded_paths:[],notes:['Synthetic CI fixture only']}}; }
 test('Data Exchange 1.0 envelope accepts a migrated canonical project',()=>{ const project=migrateV14(fixture); const validate=validator(); const pack=packageFor(project); assert.equal(validate(pack),true,JSON.stringify(validate.errors,null,2)); });
 test('Data Exchange rejects unsupported major versions and mutable source policy',()=>{ const project=migrateV14(fixture); const validate=validator(); const badVersion=packageFor(project); badVersion.exchange_version='2.0.0'; assert.equal(validate(badVersion),false); const mutable=packageFor(project); mutable.transfer_policy.source_is_immutable=false; assert.equal(validate(mutable),false); });
@@ -150,6 +151,31 @@ test('Data Exchange carries Building Health and Moisture assessment with provena
   open_questions:['Confirm moisture concept.'],
   professional_review:{required_before_final_moisture_design:true,required_before_remediation_specification:true,decision:'incomplete',reviewer_roles:['Building physicist']},
   limitations:['Synthetic fixture only; no real building assessment.']
+ };
+ const before=JSON.stringify(project);
+ const validate=validator();
+ assert.equal(validate(pack),true,JSON.stringify(validate.errors,null,2));
+ assert.equal(JSON.stringify(project),before);
+});
+
+
+test('Data Exchange carries Budget and Lifecycle Intelligence with transparent estimate maturity',()=>{
+ const project=migrateV14(fixture);
+ const pack=packageFor(project);
+ pack.payload.budget_lifecycle={
+  module_version:'1.0.0',project_ref:'SYNTH-001',currency:'EUR',
+  jurisdiction:{country:'Deutschland',region:'Bayern',municipality:'Beispielstadt'},
+  status:'preliminary_estimate',
+  cost_basis:{estimate_stage:'early_concept',price_date:'2026-12-23',area_basis_m2:180,area_basis_status:'client_provided',tax_treatment:'not_assessed',source_refs:[],assumptions:['Synthetic fixture only']},
+  capital_costs:[{category:'foundations',description:'Illustrative only',status:'allowance',evidence:[],assumptions:['Geotechnical data pending']}],
+  operational_costs:[{category:'heating',period:'annual',status:'unknown',evidence:[]}],
+  replacement_cycles:[{element:'Roof covering',status:'unknown',evidence:[]}],
+  scenarios:[{scenario_id:'A',title:'Baseline',description:'No verified totals.',status:'illustrative',assumptions:['Synthetic only']}],
+  lifecycle_summary:{analysis_period_years:30,discount_rate_status:'not_set',inflation_basis:'not_modelled',status:'not_calculated',included_categories:['initial_construction','energy','maintenance']},
+  client_summary:{estimate_reliability:'illustrative_only',what_is_included:['Concept allowances'],what_is_excluded:['Financing'],key_cost_drivers:['Structure'],next_steps:['Obtain quantities and dated quotes']},
+  open_questions:['Confirm cost scope.'],
+  professional_review:{required_before_budget_commitment:true,decision:'not_reviewed',reviewer_roles:['Cost consultant']},
+  limitations:['Synthetic fixture only; not a quote.']
  };
  const before=JSON.stringify(project);
  const validate=validator();
