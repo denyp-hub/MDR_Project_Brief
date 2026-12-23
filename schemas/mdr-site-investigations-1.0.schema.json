@@ -199,7 +199,10 @@
               "infiltration_capacity",
               "contamination_indicators",
               "earthquake_site_classification",
-              "other"
+              "other",
+              "capillary_rise_potential",
+              "capillary_active_soil_layers",
+              "soil_moisture_content"
             ]
           }
         },
@@ -253,7 +256,10 @@
               "infiltration_permission",
               "water_protection_zone",
               "waterproofing_exposure",
-              "other"
+              "other",
+              "capillary_water_movement",
+              "rising_damp_risk",
+              "capillary_break_requirement"
             ]
           }
         },
