@@ -1,0 +1,416 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://denyp-hub.github.io/MDR_Project_Brief/schemas/mdr-raumprogramm-1.0.schema.json",
+  "title": "MDR Raumprogramm — Functional Space Programme",
+  "description": "Versioned, evidence-aware room and level programme generated from client needs, site constraints and architect-reviewed concept alternatives. Not a code-compliance determination.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "raumprogramm_version",
+    "project_ref",
+    "client_brief_ref",
+    "concept_ref",
+    "status",
+    "building_use",
+    "levels",
+    "rooms",
+    "relationships",
+    "area_summary",
+    "open_questions",
+    "architect_review"
+  ],
+  "properties": {
+    "raumprogramm_version": {
+      "const": "1.0.0"
+    },
+    "project_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "client_brief_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "concept_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "generated",
+        "in_review",
+        "reviewed",
+        "approved_by_architect"
+      ]
+    },
+    "building_use": {
+      "type": "string",
+      "minLength": 1
+    },
+    "household_scenarios": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "scenario",
+          "spatial_implications"
+        ],
+        "properties": {
+          "scenario": {
+            "type": "string",
+            "minLength": 1
+          },
+          "spatial_implications": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "time_horizon": {
+            "enum": [
+              "current",
+              "near_term",
+              "long_term",
+              "unknown"
+            ]
+          }
+        }
+      }
+    },
+    "levels": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/level"
+      }
+    },
+    "rooms": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/room"
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/relationship"
+      }
+    },
+    "area_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "unit",
+        "status"
+      ],
+      "properties": {
+        "unit": {
+          "const": "m2"
+        },
+        "target_total": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "planned_total": {
+          "type": "number",
+          "minimum": 0
+        },
+        "by_level": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "level_id",
+              "planned_area"
+            ],
+            "properties": {
+              "level_id": {
+                "type": "string"
+              },
+              "planned_area": {
+                "type": "number",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "status": {
+          "enum": [
+            "not_calculated",
+            "indicative",
+            "calculated_from_rooms",
+            "architect_reviewed"
+          ]
+        },
+        "calculation_note": {
+          "type": "string"
+        }
+      }
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "architect_review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "required_before_design_freeze"
+      ],
+      "properties": {
+        "required_before_design_freeze": {
+          "const": true
+        },
+        "reviewer": {
+          "type": "string"
+        },
+        "reviewed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "decision": {
+          "enum": [
+            "not_reviewed",
+            "revise",
+            "accept",
+            "reject"
+          ]
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "$defs": {
+    "level": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "code",
+        "name",
+        "sequence",
+        "enabled"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "code": {
+          "enum": [
+            "BASEMENT",
+            "GROUND",
+            "UPPER",
+            "ATTIC",
+            "MEZZANINE",
+            "CUSTOM"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sequence": {
+          "type": "integer"
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "is_repeating_template": {
+          "type": "boolean"
+        },
+        "repeats": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "elevation_m": {
+          "type": "number"
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "room": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "level_id",
+        "room_type",
+        "name",
+        "function",
+        "quantity",
+        "area_status",
+        "requirement_links",
+        "source",
+        "review_status"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "level_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "room_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "function": {
+          "type": "string",
+          "minLength": 1
+        },
+        "quantity": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "area_target_m2": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "area_planned_m2": {
+          "type": "number",
+          "minimum": 0
+        },
+        "area_status": {
+          "enum": [
+            "unspecified",
+            "client_target",
+            "indicative",
+            "calculated",
+            "architect_reviewed"
+          ]
+        },
+        "requirement_links": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "source": {
+          "enum": [
+            "client_input",
+            "catalogue_suggestion",
+            "derived_from_lifestyle",
+            "derived_from_concept",
+            "architect_defined"
+          ]
+        },
+        "review_status": {
+          "enum": [
+            "proposed",
+            "needs_review",
+            "accepted",
+            "rejected"
+          ]
+        },
+        "privacy_level": {
+          "enum": [
+            "public",
+            "shared",
+            "private",
+            "service",
+            "not_assessed"
+          ]
+        },
+        "accessibility_needs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "fire_safety_considerations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "adjacency_preferences": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "relationship": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "from_room_id",
+        "to_room_id",
+        "relation",
+        "priority",
+        "status"
+      ],
+      "properties": {
+        "from_room_id": {
+          "type": "string"
+        },
+        "to_room_id": {
+          "type": "string"
+        },
+        "relation": {
+          "enum": [
+            "adjacent",
+            "near",
+            "separated",
+            "visual_connection",
+            "direct_access",
+            "same_zone",
+            "vertical_connection"
+          ]
+        },
+        "priority": {
+          "enum": [
+            "required",
+            "preferred",
+            "optional"
+          ]
+        },
+        "status": {
+          "enum": [
+            "client_preference",
+            "architect_reviewed",
+            "derived_suggestion"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
