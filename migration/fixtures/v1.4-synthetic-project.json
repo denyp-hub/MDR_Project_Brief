@@ -1,0 +1,206 @@
+{
+  "version": "1.4",
+  "lang": 0,
+  "fields": {
+    "site0": "Deutschland",
+    "site1": "Bayern",
+    "site2": "85598",
+    "site3": "Vaterstetten",
+    "site4": "Vaterstetten",
+    "site5": "Karl-Böhm-Straße",
+    "site6": "164",
+    "site7": "Gemarkung Beispiel",
+    "site8": "Flurstück 123/4",
+    "site9": "856",
+    "site10": "B-Plan – ungeprüft",
+    "site11": "Abstände prüfen",
+    "house0": "Einfamilienhaus",
+    "house1": "2 Vollgeschosse",
+    "house2": "Massivbau",
+    "house3": "Ziegel",
+    "house4": "Ziegel / Trockenbau",
+    "house5": "Vorgehängte Fassade",
+    "house6": "Mineralwolle",
+    "house7": "Klinker",
+    "house8": "Innenputz und Anstrich",
+    "house9": "Satteldach",
+    "house10": "Holzdachstuhl",
+    "house11": "30",
+    "house12": "Dachziegel",
+    "house13": "Mineralwolle",
+    "house14": "Dachrinne",
+    "house15": "3-fach Verglasung",
+    "house16": "Aluminium",
+    "house17": "Raffstores",
+    "house18": "Fußbodenheizung mit Estrich",
+    "house19": "Nein",
+    "house20": "Ja",
+    "interior0": "Modern",
+    "interior1": "Parkett",
+    "interior2": "LED",
+    "interior3": "2700",
+    "interior4": "Einbaumöbel",
+    "tga0": "Wärmepumpe",
+    "tga1": "Fußbodenheizung",
+    "tga2": "Warmwasserspeicher",
+    "tga3": "Zentral",
+    "tga4": "Kanal",
+    "tga5": "Unterverteilung",
+    "tga6": "Kontrollierte Wohnraumlüftung",
+    "tga7": "Optional",
+    "tga8": "Nachweis erforderlich",
+    "tga9": "Photovoltaik",
+    "knx0": "KNX",
+    "knx1": "Lichtszenen",
+    "knx2": "Raffstores",
+    "knx3": "Heizung",
+    "knx4": "Alarm",
+    "knx5": "Visualisierung",
+    "garden0": "Natürlich",
+    "garden1": "35",
+    "garden2": "Einheimische Pflanzen",
+    "garden3": "Automatisch",
+    "garden4": "Wegebeleuchtung",
+    "budget0": "650000",
+    "budget1": "10",
+    "services0": [
+      "LPH 1",
+      "LPH 2"
+    ],
+    "services1": [
+      "Grundrisse",
+      "Schnitte"
+    ],
+    "services2": [
+      "BIM"
+    ],
+    "services3": [
+      "Visualisierung"
+    ],
+    "services4": [
+      "Projektbegleitung"
+    ]
+  },
+  "address": {
+    "district": "Ebersberg",
+    "country": "Deutschland",
+    "state": "Bayern",
+    "postcode": "85598",
+    "city": "Vaterstetten",
+    "municipality": "Vaterstetten",
+    "street": "Karl-Böhm-Straße",
+    "number": "164"
+  },
+  "geo": {
+    "lat": 48.105,
+    "lon": 11.775
+  },
+  "plan": {
+    "w": "23",
+    "h": "38",
+    "n": "5.6",
+    "s": "5.6",
+    "e": "5.6",
+    "l": "5.6",
+    "hw": "10",
+    "hh": "14",
+    "gw": "6",
+    "gh": "7"
+  },
+  "rules": {
+    "GRZ": {
+      "value": "0.4",
+      "source": "Beispiel – nicht amtlich",
+      "date": "2026-12-23",
+      "status": "pending"
+    },
+    "GFZ": {
+      "value": "",
+      "source": "",
+      "date": "",
+      "status": "unknown"
+    }
+  },
+  "client": {
+    "name": "Testkunde (synthetisch)",
+    "profession": "Ingenieur",
+    "workplace": "Technikunternehmen (Beispiel)",
+    "workMode": "Hybrid",
+    "workplaceAtHome": "Arbeitszimmer erforderlich",
+    "household": "2 Erwachsene, 1 Kind",
+    "childrenAges": "Schulkind (synthetisch)",
+    "relatives": "Besuch gelegentlich",
+    "pets": "Hund",
+    "futureNeeds": "Flexibler Raum",
+    "hobbies": "Radfahren",
+    "sports": "Schwimmen",
+    "creative": "Musik",
+    "outdoor": "Garten",
+    "hosting": "Gelegentlich",
+    "dailyRoutine": "Homeoffice an zwei Tagen",
+    "privacy": "Getrennte Ruhebereiche",
+    "quiet": "Guter Schallschutz",
+    "accessibility": "Stufenarme Wege"
+  },
+  "rooms": [
+    [
+      "EG",
+      "Wohnen / Essen",
+      42.5
+    ],
+    [
+      "EG",
+      "Küche",
+      16
+    ],
+    [
+      "OG",
+      "Schlafen",
+      18
+    ],
+    [
+      "OG",
+      "Kind",
+      14
+    ]
+  ],
+  "roomLevels": {
+    "KG": false,
+    "EG": true,
+    "OG": true,
+    "DG": false
+  },
+  "safety": {
+    "use": "Wohngebäude",
+    "class": "GK 2 – zu prüfen",
+    "floors": "2",
+    "height": "6.5",
+    "occupants": "4",
+    "special": "Zu prüfen",
+    "fireConcept": true,
+    "compartments": true,
+    "garageSeparation": true,
+    "garageDoor": "Anforderung prüfen",
+    "escapePrimary": true,
+    "escapeSecondary": false,
+    "fireAccess": true,
+    "hydrant": false,
+    "stepFree": true,
+    "accessibleExit": true,
+    "evacNotes": "Проверить сценарий эвакуации гостей"
+  },
+  "standardChecks": {
+    "Deutschland_0": true,
+    "Deutschland_1": false
+  },
+  "costs": {
+    "300": 240000,
+    "400": 85000,
+    "500": 25000
+  },
+  "hoai": {
+    "1": true,
+    "2": true,
+    "3": false
+  }
+}
