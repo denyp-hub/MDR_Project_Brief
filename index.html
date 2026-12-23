@@ -26,6 +26,14 @@ small{display:block;margin:12px 0;color:#66716f}a{color:#80633a;text-underline-o
 footer{position:relative;z-index:20;display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;padding:14px;border-top:1px solid #bca77d88}#demo{position:relative;z-index:21;pointer-events:auto}
 @media(max-width:600px){header{min-height:84px;padding:12px}.brand-mark{width:52px;height:52px;font-size:28px}.brand-copy small{letter-spacing:.15em;font-size:8px}main{padding:10px}nav button{flex:1 1 44%;padding:11px 8px}section{padding:16px}.fields{grid-template-columns:1fr}}
 @media print{body{background:#fff;color:#111}header,nav,footer{display:none}section{break-inside:avoid;box-shadow:none}}
+
+/* Render navigation's inline architectural SVGs as fine gold line icons */
+#nav button svg{display:block;width:38px;height:38px;flex:0 0 38px;overflow:visible;fill:none;stroke:#d9bd7d;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+#nav button.active svg{stroke:#f0d99f}
+#nav button:before{display:none}
+.brand-mark{overflow:hidden}
+.brand-mark>svg{display:block;width:100%;height:100%;position:absolute;inset:0}
+
 </style><style>
 
 /* MDR Arch-Lab — refined editorial architectural system */
