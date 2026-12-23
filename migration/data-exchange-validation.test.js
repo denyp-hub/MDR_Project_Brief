@@ -7,9 +7,10 @@ const Ajv2020 = require('ajv/dist/2020');
 const projectSchema = require('../schemas/mdr-project-1.0.schema.json');
 const exchangeSchema = require('../schemas/mdr-data-exchange-1.0.schema.json');
 const urbanSchema = require('../schemas/mdr-urban-context-1.0.schema.json');
+const conceptSchema = require('../schemas/mdr-architectural-concept-1.0.schema.json');
 const fixture = JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures','v1.4-synthetic-project.json'),'utf8'));
 const { migrateV14 } = require('./mdr-v14-to-v1');
-function validator(){ const ajv=new Ajv2020({allErrors:true,strict:false,validateFormats:false}); ajv.addSchema(projectSchema); ajv.addSchema(urbanSchema); return ajv.compile(exchangeSchema); }
+function validator(){ const ajv=new Ajv2020({allErrors:true,strict:false,validateFormats:false}); ajv.addSchema(projectSchema); ajv.addSchema(urbanSchema); ajv.addSchema(conceptSchema); return ajv.compile(exchangeSchema); }
 function packageFor(project){ return {exchange_version:'1.0.0',package_id:'mdr-pkg-synthetic-0001',created_at:'2026-12-23T12:00:00Z',producer:{id:'mdr-project-brief',version:'1.4.0'},consumer:{id:'mdr-intelligence-engine',version:'1.0.0'},payload:{media_type:'application/vnd.mdr.project+json',schema_uri:'https://denyp-hub.github.io/MDR_Project_Brief/schemas/mdr-project-1.0.schema.json',project},transfer_policy:{mode:'copy',source_is_immutable:true,requires_recipient_validation:true,contains_legacy_snapshot:true,excluded_paths:[],notes:['Synthetic CI fixture only']}}; }
 test('Data Exchange 1.0 envelope accepts a migrated canonical project',()=>{ const project=migrateV14(fixture); const validate=validator(); const pack=packageFor(project); assert.equal(validate(pack),true,JSON.stringify(validate.errors,null,2)); });
 test('Data Exchange rejects unsupported major versions and mutable source policy',()=>{ const project=migrateV14(fixture); const validate=validator(); const badVersion=packageFor(project); badVersion.exchange_version='2.0.0'; assert.equal(validate(badVersion),false); const mutable=packageFor(project); mutable.transfer_policy.source_is_immutable=false; assert.equal(validate(mutable),false); });
@@ -45,4 +46,24 @@ test('Data Exchange carries an evidence-aware Urban Context assessment',()=>{
  };
  const validate=validator();
  assert.equal(validate(pack),true,JSON.stringify(validate.errors,null,2));
+});
+
+
+test('Data Exchange carries architect-reviewable concept alternatives without modifying the source project',()=>{
+ const project=migrateV14(fixture);
+ const pack=packageFor(project);
+ pack.payload.architectural_concept={
+  concept_version:'1.0.0',project_ref:'SYNTH-001',context_analysis_ref:'CTX-SYNTH-001',client_brief_ref:'BRIEF-SYNTH-001',status:'exploratory',
+  alternatives:[
+   {id:'A',title:'Garden-oriented compact house',design_intent:'Respond to family routines and site character.',massing:'Compact volume with stepped garden relationship.',storey_strategy:'Study one and two-storey arrangements; verify applicable limits.',roof_strategy:'Compare roof forms subject to local rules.',access_and_movement:'Separate pedestrian arrival and vehicle access; verify emergency access.',outdoor_space:'Create a sheltered private garden zone.',privacy_daylight:'Balance daylight and overlooking.',material_language:'Use durable materials informed by local context.',adaptability:'Provide a flexible room for future household change.',client_need_links:['family daily routines'],context_basis:['site orientation to be verified'],tradeoffs:['Compact footprint may increase building depth.'],certainty:'needs_architect_review'},
+   {id:'B',title:'Courtyard house',design_intent:'Create protected outdoor space.',massing:'Perimeter arrangement around courtyard.',storey_strategy:'Study one and two-storey arrangements; verify applicable limits.',roof_strategy:'Compare roof forms subject to local rules.',access_and_movement:'Clarify arrival and emergency access.',outdoor_space:'Create an enclosed courtyard.',privacy_daylight:'Balance courtyard privacy with daylight.',material_language:'Use durable materials informed by local context.',adaptability:'Allow flexible room use.',client_need_links:['family daily routines'],context_basis:['site geometry to be verified'],tradeoffs:['Courtyard may increase envelope area.'],certainty:'needs_architect_review'}
+  ],
+  comparison:[{criterion:'Privacy',alternative_values:{A:'Private garden edge',B:'Protected courtyard'}}],
+  architect_review:{required_before_design_freeze:true,decision:'not_reviewed'},
+  limitations:['Synthetic fixture only; no planning compliance determination.']
+ };
+ const before=JSON.stringify(project);
+ const validate=validator();
+ assert.equal(validate(pack),true,JSON.stringify(validate.errors,null,2));
+ assert.equal(JSON.stringify(project),before);
 });
