@@ -94,3 +94,7 @@ Mould prevention is a design and building-physics requirement, not merely a clea
 - hygrothermal compatibility of insulation, masonry, render, coatings and interior finishes;
 - inspection and maintenance access at vulnerable junctions.
 For existing buildings, require cause-led diagnosis before remediation: map visible damage, investigate leaks and rising damp, assess surface condensation/thermal bridges, and review ventilation and indoor moisture loads. Do not automatically attribute mould to occupant behaviour or prescribe ventilation alone where a building defect may be present. Mould removal without moisture-source correction is not a complete remediation strategy. Specialist assessment is required where extent, hidden growth, contaminated materials or occupant exposure makes it appropriate.
+
+
+## 14. Moisture-safe assemblies and mould prevention
+Coordinate with MDR Building Health & Moisture Intelligence. Every relevant ground-contact, façade, roof, opening and wet-room assembly must expose its moisture-control layers and critical junctions. Review capillary breaks, damp-proof courses, waterproofing continuity, rain control, airtightness, vapour control, thermal bridges, ventilation strategy and construction drying as one system. Keep symptom, suspected cause and confirmed cause distinct for existing-building diagnosis. Do not prescribe a universal build-up or treat drainage/ventilation as a substitute for appropriate moisture protection. Require building-physics review and suitable calculations before freezing critical assemblies.
