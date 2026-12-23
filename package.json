@@ -1,0 +1,11 @@
+{
+  "name": "mdr-project-brief-migration",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "test": "node --test migration/*.test.js"
+  },
+  "devDependencies": {
+    "ajv": "^8.17.1"
+  }
+}
