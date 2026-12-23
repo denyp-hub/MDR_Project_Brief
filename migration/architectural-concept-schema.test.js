@@ -1,0 +1,13 @@
+'use strict';
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const Ajv2020=require('ajv/dist/2020');
+const schema=require('../schemas/mdr-architectural-concept-1.0.schema.json');
+const validate=new Ajv2020({allErrors:true,strict:false,validateFormats:false}).compile(schema);
+const alt=(id,title)=>({id,title,design_intent:'Respond to family routines and site character.',massing:'Compact volume with stepped garden relationship.',storey_strategy:'Study one and two-storey arrangements; verify applicable limits.',roof_strategy:'Compare pitched and low-slope options subject to local rules.',access_and_movement:'Separate pedestrian arrival and vehicle access; verify emergency access.',outdoor_space:'Create a sheltered private garden zone.',privacy_daylight:'Orient primary rooms to balance daylight and overlooking.',material_language:'Use durable materials informed by local context and client preference.',adaptability:'Provide a flexible room for future household change.',client_need_links:['family daily routines','home office'],context_basis:['site orientation to be verified','surrounding roofscape observation'],tradeoffs:['compact footprint may increase building depth'],certainty:'needs_architect_review'});
+const sample={concept_version:'1.0.0',project_ref:'SYNTH-001',context_analysis_ref:'CTX-SYNTH-001',client_brief_ref:'BRIEF-SYNTH-001',status:'exploratory',alternatives:[alt('A','Garden-oriented compact house'),alt('B','Courtyard house')],comparison:[{criterion:'Privacy',alternative_values:{A:'Private garden edge',B:'Protected courtyard'}}],architect_review:{required_before_design_freeze:true,decision:'not_reviewed'},limitations:['Synthetic concept only; no planning compliance determination.']};
+test('accepts two differentiated, traceable concept alternatives',()=>{assert.equal(validate(sample),true,JSON.stringify(validate.errors,null,2));});
+test('rejects a single alternative: comparison requires genuine options',()=>{const bad=structuredClone(sample);bad.alternatives.pop();assert.equal(validate(bad),false);});
+test('rejects alternatives without client-needs linkage or context basis',()=>{const bad=structuredClone(sample);bad.alternatives[0].client_need_links=[];assert.equal(validate(bad),false);const bad2=structuredClone(sample);bad2.alternatives[1].context_basis=[];assert.equal(validate(bad2),false);});
+test('requires architect review before design freeze',()=>{const bad=structuredClone(sample);bad.architect_review.required_before_design_freeze=false;assert.equal(validate(bad),false);});
+test('does not accept an invented legal approval status',()=>{const bad=structuredClone(sample);bad.status='legally_buildable';assert.equal(validate(bad),false);});
