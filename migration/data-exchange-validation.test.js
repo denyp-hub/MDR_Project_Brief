@@ -14,9 +14,10 @@ const investigationsSchema = require('../schemas/mdr-site-investigations-1.0.sch
 const moistureHealthSchema = require('../schemas/mdr-moisture-health-1.0.schema.json');
 const budgetLifecycleSchema = require('../schemas/mdr-budget-lifecycle-1.0.schema.json');
 const projectLifecycleSchema = require('../schemas/mdr-project-lifecycle-1.0.schema.json');
+const projectManagerSchema = require('../schemas/mdr-project-manager-1.0.schema.json');
 const fixture = JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures','v1.4-synthetic-project.json'),'utf8'));
 const { migrateV14 } = require('./mdr-v14-to-v1');
-function validator(){ const ajv=new Ajv2020({allErrors:true,strict:false,validateFormats:false}); ajv.addSchema(projectSchema); ajv.addSchema(urbanSchema); ajv.addSchema(conceptSchema); ajv.addSchema(raumprogrammSchema); ajv.addSchema(engineeringSchema); ajv.addSchema(investigationsSchema); ajv.addSchema(moistureHealthSchema); ajv.addSchema(budgetLifecycleSchema); ajv.addSchema(projectLifecycleSchema); return ajv.compile(exchangeSchema); }
+function validator(){ const ajv=new Ajv2020({allErrors:true,strict:false,validateFormats:false}); ajv.addSchema(projectSchema); ajv.addSchema(urbanSchema); ajv.addSchema(conceptSchema); ajv.addSchema(raumprogrammSchema); ajv.addSchema(engineeringSchema); ajv.addSchema(investigationsSchema); ajv.addSchema(moistureHealthSchema); ajv.addSchema(budgetLifecycleSchema); ajv.addSchema(projectLifecycleSchema); ajv.addSchema(projectManagerSchema); return ajv.compile(exchangeSchema); }
 function packageFor(project){ return {exchange_version:'1.0.0',package_id:'mdr-pkg-synthetic-0001',created_at:'2026-12-23T12:00:00Z',producer:{id:'mdr-project-brief',version:'1.4.0'},consumer:{id:'mdr-intelligence-engine',version:'1.0.0'},payload:{media_type:'application/vnd.mdr.project+json',schema_uri:'https://denyp-hub.github.io/MDR_Project_Brief/schemas/mdr-project-1.0.schema.json',project},transfer_policy:{mode:'copy',source_is_immutable:true,requires_recipient_validation:true,contains_legacy_snapshot:true,excluded_paths:[],notes:['Synthetic CI fixture only']}}; }
 test('Data Exchange 1.0 envelope accepts a migrated canonical project',()=>{ const project=migrateV14(fixture); const validate=validator(); const pack=packageFor(project); assert.equal(validate(pack),true,JSON.stringify(validate.errors,null,2)); });
 test('Data Exchange rejects unsupported major versions and mutable source policy',()=>{ const project=migrateV14(fixture); const validate=validator(); const badVersion=packageFor(project); badVersion.exchange_version='2.0.0'; assert.equal(validate(badVersion),false); const mutable=packageFor(project); mutable.transfer_policy.source_is_immutable=false; assert.equal(validate(mutable),false); });
@@ -200,6 +201,27 @@ test('Data Exchange carries the full project lifecycle with permit, tender, cons
   client_summary:{current_stage:'Permit preparation',completed:[],next_decisions:['Confirm documents'],open_items:['Authority checklist']},
   professional_controls:{responsible_professional_required:true,statutory_submissions_by_authorized_party:true,contract_award_requires_human_approval:true,acceptance_requires_human_signoff:true},
   limitations:['Synthetic fixture only; not a legal submission or construction certification.']
+ };
+ const before=JSON.stringify(project);const validate=validator();
+ assert.equal(validate(pack),true,JSON.stringify(validate.errors,null,2));assert.equal(JSON.stringify(project),before);
+});
+
+
+test('Data Exchange carries MDR Project Manager control records without duplicating source modules',()=>{
+ const project=migrateV14(fixture);const pack=packageFor(project);
+ pack.payload.project_manager={
+  module_version:'1.0.0',project_ref:'SYNTH-001',project_status:'active',project_stage:'concept',
+  baseline:{baseline_id:'BL-001',revision:'A',created_at:'2026-12-23T09:00:00Z',status:'approved',scope_summary:'Synthetic baseline'},
+  milestones:[{milestone_id:'M-01',title:'Concept approval',status:'planned',planned_date:'2027-02-01'}],
+  workstreams:[{workstream_id:'WS-01',title:'Architecture',status:'in_progress',owner_role:'Architect',linked_module:'mdr-architectural-concept',linked_refs:['CONCEPT-01']}],
+  tasks:[{task_id:'T-01',title:'Review site constraints',status:'open',priority:'high',owner_role:'Architect',created_at:'2026-12-23T09:00:00Z'}],
+  responsibility_matrix:[{deliverable_ref:'CONCEPT-01',responsible_roles:['Architect']}],
+  decisions:[{decision_id:'D-01',title:'Select concept',status:'open',decision_owner_role:'Client',created_at:'2026-12-23T09:00:00Z'}],
+  risks:[{risk_id:'R-01',title:'Survey pending',status:'identified',probability:'possible',impact:'major',owner_role:'Project manager',response:'Obtain survey'}],
+  issues:[],change_register:[],document_register:[],communications:[],
+  dashboard:{last_updated:'2026-12-23T09:00:00Z',overall_health:'not_assessed',next_actions:['Confirm survey'],blocked_items:[],overdue_items:[],open_decisions:['D-01']},
+  governance:{human_approval_required:true,baseline_changes_require_approval:true,statutory_and_contractual_actions_require_authorized_party:true,audit_trail_required:true},
+  limitations:['Synthetic fixture only.']
  };
  const before=JSON.stringify(project);const validate=validator();
  assert.equal(validate(pack),true,JSON.stringify(validate.errors,null,2));assert.equal(JSON.stringify(project),before);
