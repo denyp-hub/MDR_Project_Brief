@@ -17,8 +17,8 @@ function hasValue(value) {
 function numericValue(value) {
   if (typeof value === 'number' && Number.isFinite(value)) return value;
   if (typeof value !== 'string') return null;
-  const normalized = value.trim().replace(/\\s/g, '').replace(',', '.');
-  if (!/^-?(?:\\d+\\.?\\d*|\\.\\d+)$/.test(normalized)) return null;
+  const normalized = value.trim().replace(/\s/g, '').replace(',', '.');
+  if (!/^-?(?:\d+\.?\d*|\.\d+)$/.test(normalized)) return null;
   const number = Number(normalized);
   return Number.isFinite(number) ? number : null;
 }
