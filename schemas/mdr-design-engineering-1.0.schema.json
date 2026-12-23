@@ -1,0 +1,582 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://denyp-hub.github.io/MDR_Project_Brief/schemas/mdr-design-engineering-1.0.schema.json",
+  "title": "MDR Design & Engineering Intelligence",
+  "description": "Evidence-aware coordination of building systems, assemblies and engineering requirements. Not a substitute for calculations, specialist design or statutory approval.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "engineering_version",
+    "project_ref",
+    "concept_ref",
+    "raumprogramm_ref",
+    "jurisdiction",
+    "status",
+    "design_basis",
+    "systems",
+    "interfaces",
+    "safety_accessibility",
+    "energy_lifecycle",
+    "open_questions",
+    "professional_review"
+  ],
+  "properties": {
+    "engineering_version": {
+      "const": "1.0.0"
+    },
+    "project_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "concept_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "raumprogramm_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "jurisdiction": {
+      "$ref": "#/$defs/jurisdiction"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "in_progress",
+        "requires_review",
+        "coordinated",
+        "professionally_reviewed"
+      ]
+    },
+    "design_basis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "building_use",
+        "structural_strategy",
+        "climate_data_status",
+        "source_refs"
+      ],
+      "properties": {
+        "building_use": {
+          "type": "string",
+          "minLength": 1
+        },
+        "structural_strategy": {
+          "enum": [
+            "masonry",
+            "masonry_frame",
+            "reinforced_concrete_in_situ",
+            "precast_concrete",
+            "timber_frame",
+            "mass_timber",
+            "clt",
+            "sip",
+            "steel_frame",
+            "lstk",
+            "sandwich_panel",
+            "hybrid",
+            "undecided",
+            "other"
+          ]
+        },
+        "climate_data_status": {
+          "enum": [
+            "unknown",
+            "user_provided",
+            "official_source",
+            "professionally_verified"
+          ]
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "systems": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/system"
+      }
+    },
+    "interfaces": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/interface"
+      }
+    },
+    "safety_accessibility": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/safety"
+      }
+    },
+    "energy_lifecycle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "topics"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "unknown",
+            "preliminary",
+            "professionally_reviewed"
+          ]
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "thermal_envelope",
+              "airtightness",
+              "thermal_bridges",
+              "summer_overheating",
+              "daylight",
+              "ventilation",
+              "heating_cooling",
+              "renewables",
+              "water_efficiency",
+              "embodied_carbon",
+              "durability",
+              "maintenance",
+              "adaptability",
+              "end_of_life"
+            ]
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "professional_review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "required_before_construction_documentation",
+        "decision"
+      ],
+      "properties": {
+        "required_before_construction_documentation": {
+          "const": true
+        },
+        "decision": {
+          "enum": [
+            "not_reviewed",
+            "revise",
+            "accepted_for_next_stage",
+            "rejected"
+          ]
+        },
+        "reviewer_roles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "reviewed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "$defs": {
+    "jurisdiction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "country",
+        "region",
+        "municipality"
+      ],
+      "properties": {
+        "country": {
+          "type": "string",
+          "minLength": 1
+        },
+        "region": {
+          "type": "string"
+        },
+        "municipality": {
+          "type": "string",
+          "minLength": 1
+        },
+        "planning_authority": {
+          "type": "string"
+        },
+        "applicable_code_basis": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "reference",
+        "checked_at",
+        "status"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "official_regulation",
+            "technical_standard",
+            "manufacturer_documentation",
+            "engineering_calculation",
+            "site_survey",
+            "geotechnical_report",
+            "energy_assessment",
+            "user_input",
+            "other"
+          ]
+        },
+        "reference": {
+          "type": "string",
+          "minLength": 1
+        },
+        "publisher": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "checked_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "document_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "status": {
+          "enum": [
+            "unknown",
+            "requires_review",
+            "manually_reviewed",
+            "professionally_verified",
+            "superseded"
+          ]
+        }
+      }
+    },
+    "parameter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "status"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null"
+          ]
+        },
+        "unit": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "unknown",
+            "indicative",
+            "calculated",
+            "professionally_verified",
+            "not_applicable"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "system": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "category",
+        "selection_status",
+        "components",
+        "parameters",
+        "review_status"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "category": {
+          "enum": [
+            "foundation",
+            "load_bearing_structure",
+            "floor_slab",
+            "external_wall",
+            "internal_wall",
+            "facade",
+            "insulation",
+            "roof_structure",
+            "roof_covering",
+            "waterproofing",
+            "windows",
+            "external_doors",
+            "internal_doors",
+            "shading",
+            "floor_build_up",
+            "heating",
+            "cooling",
+            "ventilation",
+            "plumbing",
+            "drainage",
+            "electrical",
+            "lighting",
+            "knx_automation",
+            "fire_protection",
+            "acoustics",
+            "site_utilities",
+            "other"
+          ]
+        },
+        "selection_status": {
+          "enum": [
+            "undecided",
+            "option",
+            "selected_for_study",
+            "selected_by_architect",
+            "professionally_verified"
+          ]
+        },
+        "system_name": {
+          "type": "string"
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "role"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "role": {
+                "type": "string"
+              },
+              "thickness_mm": {
+                "type": "number",
+                "minimum": 0
+              },
+              "manufacturer_ref": {
+                "type": "string"
+              },
+              "notes": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/parameter"
+          }
+        },
+        "performance_targets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/parameter"
+          }
+        },
+        "review_status": {
+          "enum": [
+            "not_reviewed",
+            "architect_review",
+            "engineer_review",
+            "specialist_review",
+            "approved_for_next_stage"
+          ]
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "interface": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "from_system_id",
+        "to_system_id",
+        "topic",
+        "status"
+      ],
+      "properties": {
+        "from_system_id": {
+          "type": "string"
+        },
+        "to_system_id": {
+          "type": "string"
+        },
+        "topic": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "uncoordinated",
+            "identified",
+            "coordinated_for_review",
+            "resolved",
+            "requires_specialist"
+          ]
+        },
+        "responsible_role": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "safety": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "topic",
+        "scope",
+        "status",
+        "responsible_review"
+      ],
+      "properties": {
+        "topic": {
+          "enum": [
+            "fire_compartmentation",
+            "fire_resistance",
+            "escape_routes",
+            "rescue_openings",
+            "fire_service_access",
+            "fire_water_supply",
+            "smoke_control",
+            "alarm_detection",
+            "emergency_lighting",
+            "barrier_free_access",
+            "accessible_sanitary_facilities",
+            "accessible_evacuation",
+            "garage_separation",
+            "plant_room_separation",
+            "structural_safety",
+            "other"
+          ]
+        },
+        "scope": {
+          "enum": [
+            "site",
+            "building",
+            "room",
+            "system",
+            "route",
+            "unknown"
+          ]
+        },
+        "status": {
+          "enum": [
+            "unknown",
+            "identified",
+            "requires_specialist_review",
+            "professionally_verified",
+            "not_applicable"
+          ]
+        },
+        "responsible_review": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
