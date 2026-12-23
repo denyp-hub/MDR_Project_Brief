@@ -63,6 +63,9 @@
         },
         "site_investigations": {
           "$ref": "mdr-site-investigations-1.0.schema.json"
+        },
+        "building_health_moisture": {
+          "$ref": "mdr-moisture-health-1.0.schema.json"
         }
       }
     },
