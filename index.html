@@ -27,6 +27,55 @@ footer{position:relative;z-index:20;display:flex;gap:8px;flex-wrap:wrap;margin-t
 @media(max-width:600px){header{min-height:84px;padding:12px}.brand-mark{width:52px;height:52px;font-size:28px}.brand-copy small{letter-spacing:.15em;font-size:8px}main{padding:10px}nav button{flex:1 1 44%;padding:11px 8px}section{padding:16px}.fields{grid-template-columns:1fr}}
 @media print{body{background:#fff;color:#111}header,nav,footer{display:none}section{break-inside:avoid;box-shadow:none}}
 </style><style>
+
+/* MDR Arch-Lab — refined editorial architectural system */
+:root{--ink:#172426;--paper:#f2ecdf;--gold:#c7aa70;--gold-hi:#e2ce9f;--deep:#09191d;--line:#bca77d}
+body{background:#0b1c20;background-image:linear-gradient(180deg,#0b1c20 0%,#10272b 58%,#0a1a1e 100%);color:#eee7d9}
+header{min-height:132px;padding-top:17px;padding-bottom:17px;background:linear-gradient(105deg,#071619 0%,#132b2f 62%,#09191d 100%);border-bottom:1px solid var(--gold);box-shadow:0 8px 26px #0005}
+.brand{gap:20px}.brand-mark{width:88px;height:88px;flex:0 0 88px}
+.brand-copy strong{font-family:Georgia,serif;font-weight:400;letter-spacing:.15em}
+.brand-copy small{color:#d7c7a6;letter-spacing:.34em}
+main{max-width:1600px;padding-top:20px}
+.hero{grid-template-columns:minmax(0,1.42fr) minmax(310px,.82fr);gap:18px;margin-bottom:20px}
+.hero-visual{min-height:390px;padding:clamp(26px,4vw,58px);background:
+ linear-gradient(90deg,rgba(5,18,21,.94) 0%,rgba(5,18,21,.76) 42%,rgba(5,18,21,.12) 100%),
+ linear-gradient(180deg,transparent 58%,rgba(5,18,21,.55)),
+ url("https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1800&q=85") center 52%/cover no-repeat;
+ border:1px solid #c5a35d;box-shadow:0 14px 36px #0005}
+.hero-visual:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 39px,#e0c98c12 40px),repeating-linear-gradient(90deg,transparent 0 39px,#e0c98c12 40px);pointer-events:none}
+.hero-visual:after{right:2%;top:7%;width:48%;height:78%;opacity:.8}
+.hero-kicker{font-size:11px;letter-spacing:.32em;color:#e3cb96}
+.hero-visual h1{font-size:clamp(40px,5.3vw,68px);line-height:1.02;max-width:590px;text-shadow:0 2px 18px #0008}
+.hero-visual p{font-size:11px;line-height:1.8;letter-spacing:.22em;max-width:400px}
+.hero-card{border:1px solid #c7aa70;background:linear-gradient(145deg,#f7f1e5,#e8dfce);padding:clamp(22px,2.7vw,36px);box-shadow:0 14px 36px #0005;position:relative}
+.hero-card:after{content:"";position:absolute;right:22px;top:22px;width:62px;height:62px;border-top:1px solid #bca77d;border-right:1px solid #bca77d;pointer-events:none}
+.hero-card h2{font-size:clamp(29px,3vw,40px);font-weight:400}
+.hero-card .project-code{font-size:30px;letter-spacing:.06em}
+.metric{border-color:#c9b98f;background:#fbf8f0}.metric b{font-size:25px}
+nav{grid-template-columns:repeat(6,minmax(0,1fr));border:1px solid #bca77d;background:linear-gradient(180deg,#10272b,#09191d);box-shadow:0 9px 24px #0004}
+nav button{min-height:106px;gap:9px;font-size:11px;letter-spacing:.12em;border-right:1px solid #bca77d55}
+nav button:last-child{border-right:0}
+nav button:before{width:42px;height:42px;border-color:#c7aa70;background-color:#c7aa7010;background-size:22px}
+nav button.active{background:linear-gradient(180deg,#c7aa7030,#c7aa7008);color:#f2dba7;box-shadow:inset 0 -3px #c7aa70}
+section{margin-top:18px;padding:clamp(22px,3.2vw,44px);background:linear-gradient(145deg,#f6f1e7,#eee7d9);border:1px solid #c7aa70;box-shadow:0 16px 38px #0004}
+section:before{content:"MDR ARCH-LAB  /  PROJECT BRIEF";letter-spacing:.28em;color:#9a7a43}
+h2{font-weight:400}
+section>h2:first-of-type{font-size:clamp(30px,3.4vw,44px);font-weight:400}
+.fields{gap:14px}
+.fields>div{background:#fbf8f0;border:1px solid #d8cbb1;padding:12px 14px}
+.fields label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#786d5b}
+.fields input,.fields select{border:1px solid #cbbd9e;background:#fffdf8;min-height:44px}
+button{border-radius:2px;transition:all .18s ease}
+button:active{transform:translateY(1px)}
+.primary,button.active{background:linear-gradient(135deg,#c9ad72,#a88950);color:#102124;border:1px solid #dfc990}
+.primary:hover{background:#e0c78e}
+footer{padding:16px;border-top:1px solid #bca77d66}
+#demo{background:transparent;color:#e7d8b8;border:1px solid #b99a5c}
+#demo:hover{background:#c5a35d;color:#102124}
+@media(max-width:850px){.hero{grid-template-columns:1fr}.hero-visual{min-height:340px}.hero-card{min-height:260px}}
+@media(max-width:620px){header{min-height:90px;padding:10px 14px}.brand{gap:10px}.brand-mark{width:56px;height:56px;flex-basis:56px}.brand-copy strong{font-size:18px;letter-spacing:.07em}.brand-copy small{font-size:8px;letter-spacing:.13em}header select{min-width:60px;padding:8px 6px}main{padding:10px}.hero-visual{min-height:290px;padding:22px}.hero-visual h1{font-size:39px}.hero-card{padding:19px}.metric-row{gap:6px}.metric b{font-size:19px}nav{grid-template-columns:repeat(3,minmax(0,1fr))}nav button{min-height:90px;font-size:10px;padding:10px 5px}nav button:before{width:34px;height:34px;background-size:18px}section{padding:18px}.fields{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
 /* MDR full editorial interface */
 :root{--gold:#c5a35d;--gold2:#e1c98f;--deep:#09191d;--deep2:#183236;--cream:#f1ecdf;--paper:#fbf8f0;--rule:#c9b98f}
 body{background:radial-gradient(ellipse at 75% 15%,#284247 0,#12282c 38%,#08171b 100%);background-attachment:fixed}
