@@ -8,9 +8,10 @@ const projectSchema = require('../schemas/mdr-project-1.0.schema.json');
 const exchangeSchema = require('../schemas/mdr-data-exchange-1.0.schema.json');
 const urbanSchema = require('../schemas/mdr-urban-context-1.0.schema.json');
 const conceptSchema = require('../schemas/mdr-architectural-concept-1.0.schema.json');
+const raumprogrammSchema = require('../schemas/mdr-raumprogramm-1.0.schema.json');
 const fixture = JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures','v1.4-synthetic-project.json'),'utf8'));
 const { migrateV14 } = require('./mdr-v14-to-v1');
-function validator(){ const ajv=new Ajv2020({allErrors:true,strict:false,validateFormats:false}); ajv.addSchema(projectSchema); ajv.addSchema(urbanSchema); ajv.addSchema(conceptSchema); return ajv.compile(exchangeSchema); }
+function validator(){ const ajv=new Ajv2020({allErrors:true,strict:false,validateFormats:false}); ajv.addSchema(projectSchema); ajv.addSchema(urbanSchema); ajv.addSchema(conceptSchema); ajv.addSchema(raumprogrammSchema); return ajv.compile(exchangeSchema); }
 function packageFor(project){ return {exchange_version:'1.0.0',package_id:'mdr-pkg-synthetic-0001',created_at:'2026-12-23T12:00:00Z',producer:{id:'mdr-project-brief',version:'1.4.0'},consumer:{id:'mdr-intelligence-engine',version:'1.0.0'},payload:{media_type:'application/vnd.mdr.project+json',schema_uri:'https://denyp-hub.github.io/MDR_Project_Brief/schemas/mdr-project-1.0.schema.json',project},transfer_policy:{mode:'copy',source_is_immutable:true,requires_recipient_validation:true,contains_legacy_snapshot:true,excluded_paths:[],notes:['Synthetic CI fixture only']}}; }
 test('Data Exchange 1.0 envelope accepts a migrated canonical project',()=>{ const project=migrateV14(fixture); const validate=validator(); const pack=packageFor(project); assert.equal(validate(pack),true,JSON.stringify(validate.errors,null,2)); });
 test('Data Exchange rejects unsupported major versions and mutable source policy',()=>{ const project=migrateV14(fixture); const validate=validator(); const badVersion=packageFor(project); badVersion.exchange_version='2.0.0'; assert.equal(validate(badVersion),false); const mutable=packageFor(project); mutable.transfer_policy.source_is_immutable=false; assert.equal(validate(mutable),false); });
@@ -61,6 +62,23 @@ test('Data Exchange carries architect-reviewable concept alternatives without mo
   comparison:[{criterion:'Privacy',alternative_values:{A:'Private garden edge',B:'Protected courtyard'}}],
   architect_review:{required_before_design_freeze:true,decision:'not_reviewed'},
   limitations:['Synthetic fixture only; no planning compliance determination.']
+ };
+ const before=JSON.stringify(project);
+ const validate=validator();
+ assert.equal(validate(pack),true,JSON.stringify(validate.errors,null,2));
+ assert.equal(JSON.stringify(project),before);
+});
+
+
+test('Data Exchange carries multi-level Raumprogramm with stable room and level references',()=>{
+ const project=migrateV14(fixture);
+ const pack=packageFor(project);
+ pack.payload.raumprogramm={
+  raumprogramm_version:'1.0.0',project_ref:'SYNTH-001',client_brief_ref:'BRIEF-SYNTH-001',concept_ref:'CONCEPT-SYNTH-001',status:'generated',building_use:'single_family_residential',
+  levels:[{id:'L1',code:'GROUND',name:'Erdgeschoss',sequence:1,enabled:true},{id:'L2',code:'UPPER',name:'Obergeschoss',sequence:2,enabled:true}],
+  rooms:[{id:'R1',level_id:'L1',room_type:'living_dining',name:'Wohnen / Essen',function:'Shared family area.',quantity:1,area_status:'unspecified',requirement_links:['REQ-SHARED'],source:'derived_from_lifestyle',review_status:'proposed'}],
+  relationships:[],area_summary:{unit:'m2',status:'not_calculated',by_level:[{level_id:'L1',planned_area:0}]},open_questions:['Confirm room area target.'],architect_review:{required_before_design_freeze:true,decision:'not_reviewed'},
+  limitations:['Synthetic fixture only; no code compliance determination.']
  };
  const before=JSON.stringify(project);
  const validate=validator();
