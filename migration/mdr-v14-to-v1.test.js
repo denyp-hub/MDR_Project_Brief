@@ -47,7 +47,7 @@ test('maps client, fire checklist, standards, budget and HOAI without claiming c
     fields:{budget0:'500000',budget1:'10',services1:['Grundrisse']}
   });
   assert.equal(out.client.profession,'Architect');
-  assert.equal(out.client.activities[0].type,'hobbies');
+  assert.equal(out.client.activities[0],'Music');
   assert.equal(out.requirements.find(x=>x.category==='work_from_home').value,'Ja');
   assert.equal(out.building_services.fire_safety.legacy_checklist.fireConcept,true);
   assert.equal(out.context.regulatory_review.references[0].reference_id,null);
