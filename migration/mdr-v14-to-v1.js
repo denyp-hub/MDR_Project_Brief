@@ -14,6 +14,14 @@ function isObject(value) {
 function hasValue(value) {
   return value !== undefined && value !== null && value !== '';
 }
+function numericValue(value) {
+  if (typeof value === 'number' && Number.isFinite(value)) return value;
+  if (typeof value !== 'string') return null;
+  const normalized = value.trim().replace(/\\s/g, '').replace(',', '.');
+  if (!/^-?(?:\\d+\\.?\\d*|\\.\\d+)$/.test(normalized)) return null;
+  const number = Number(normalized);
+  return Number.isFinite(number) ? number : null;
+}
 function stableId(prefix, index) {
   return prefix + '-' + String(index + 1).padStart(4, '0');
 }
@@ -80,14 +88,18 @@ function migrateV14(input, options = {}) {
   for (const [legacy, target] of [['site7','district'],['site8','parcel_id']]) {
     if (hasValue(fields[legacy])) site.cadastral[target] = clone(fields[legacy]);
   }
-  if (hasValue(fields.site9)) site.area = { value: fields.site9, unit: 'm2', status: 'user_entered', evidence_ids: [] };
+  if (hasValue(fields.site9)) {
+    const areaValue = numericValue(fields.site9);
+    if (areaValue !== null && areaValue >= 0) site.area = { value: areaValue, unit: 'm2', status: 'user_entered', evidence_ids: [] };
+    else warnings.push({ path:'site.area.value', legacy_value:clone(fields.site9), reason:'Could not safely parse as a non-negative number; retained in legacy snapshot.' });
+  }
   if (hasValue(fields.site10)) site.planning_plan.reference = clone(fields.site10);
   if (hasValue(fields.site11)) site.constraints.setbacks = { value: clone(fields.site11), status: 'requires_review' };
 
   const geo = asRecord(old.geo);
   if (hasValue(geo.lat)) site.location.latitude = geo.lat;
   if (hasValue(geo.lon)) site.location.longitude = geo.lon;
-  if (hasValue(geo.lat) || hasValue(geo.lon)) {
+  if (site.location.latitude !== undefined || site.location.longitude !== undefined) {
     site.location.status = 'geocoded_unverified';
     site.location.origin = 'legacy_user_or_geocoder_input';
   }
@@ -96,7 +108,11 @@ function migrateV14(input, options = {}) {
     w:'plot_width_m', h:'plot_depth_m', n:'setback_north_m', s:'setback_south_m',
     e:'setback_east_m', l:'setback_west_m', hw:'house_width_m', hh:'house_depth_m',
     gw:'garage_width_m', gh:'garage_depth_m'
-  })) if (hasValue(plan[key])) site.geometry.inputs[name] = plan[key];
+  })) if (hasValue(plan[key])) {
+    const value = numericValue(plan[key]);
+    if (value !== null && value >= 0) site.geometry.inputs[name] = value;
+    else warnings.push({ path:'site.geometry.inputs.'+name, legacy_value:clone(plan[key]), reason:'Could not safely parse as a non-negative number; retained in legacy snapshot.' });
+  }
 
   const rules = asRecord(old.rules);
   const planning = {};
@@ -153,7 +169,7 @@ function migrateV14(input, options = {}) {
   for (const [key, pair] of Object.entries(serviceMap)) if (hasValue(fields[key])) pair[0][pair[1]] = clone(fields[key]);
 
   const activityKeys = ['hobbies','sports','creative','outdoor'];
-  const activities = activityKeys.filter(k => hasValue(clientOld[k])).map(k => ({ type:k, value:clone(clientOld[k]) }));
+  const activities = activityKeys.filter(k => hasValue(clientOld[k])).map(k => String(clientOld[k]));
   const client = {
     id:'client-legacy-v14',
     display_name: clientOld.name || '',
@@ -182,7 +198,14 @@ function migrateV14(input, options = {}) {
   const levels = Object.keys(levelNames).map((code,i)=>({id:'level-'+code.toLowerCase(),code,name:levelNames[code],sequence:i,enabled:typeof levelsEnabled[code]==='boolean'?levelsEnabled[code]:(code==='EG'||code==='OG')}));
   const rooms = Array.isArray(old.rooms) ? old.rooms.map((row,i)=>{
     const r = Array.isArray(row) ? row : [];
-    return { id:stableId('room',i), level_id:'level-'+String(r[0]||'EG').toLowerCase(), name:clone(r[1] ?? ''), area:hasValue(r[2])?Number(r[2]):0, area_unit:'m2', source:'legacy_room_row' };
+    const room = { id:stableId('room',i), level_id:'level-'+String(r[0]||'EG').toLowerCase(), source:'legacy_room_row' };
+    if (hasValue(r[1])) room.name = String(r[1]);
+    if (hasValue(r[2])) {
+      const area = numericValue(r[2]);
+      if (area !== null && area >= 0) { room.area = area; room.area_unit = 'm2'; }
+      else warnings.push({ path:'raumprogramm.rooms['+i+'].area', legacy_value:clone(r[2]), reason:'Invalid room area retained in legacy snapshot.' });
+    }
+    return room;
   }) : [];
 
   const safety = asRecord(old.safety);
