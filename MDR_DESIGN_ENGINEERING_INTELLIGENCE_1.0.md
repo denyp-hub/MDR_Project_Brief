@@ -70,3 +70,14 @@ Client mode asks comprehensible preference questions and shows meaningful altern
 - Fire/accessibility records require a responsible review role.
 - Import/export preserves IDs and does not mutate the source project.
 - Existing Brief, Urban Context, Concept and Raumprogramm workflows remain intact.
+
+
+## 12. Capillary moisture and damp-proofing coordination
+
+Treat capillary moisture transport as a distinct design topic, not as a synonym for groundwater pressure or general waterproofing. Coordinate the geotechnical/site evidence with the full moisture-control strategy:
+- capillary break beneath ground-bearing slabs and at foundation/wall interfaces;
+- continuity of horizontal damp-proof course and vertical waterproofing;
+- plinth/base-of-wall detail and transitions around penetrations;
+- compatibility of masonry, insulation, render and finishes with moisture exposure;
+- salts and moisture transport in existing buildings before remedial specification.
+A drainage layer does not automatically replace waterproofing or a capillary break. Do not prescribe a universal granular layer, membrane, product or thickness. Select the assembly from site evidence, exposure conditions, building use, manufacturer data and competent design review. Record the source, continuity detail, interface owner and verification status.
