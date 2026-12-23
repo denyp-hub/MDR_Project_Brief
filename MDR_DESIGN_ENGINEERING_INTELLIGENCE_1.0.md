@@ -12,7 +12,7 @@ This module coordinates decisions; it does not replace structural calculations, 
 - Urban Context: verified planning constraints, climate/context observations, access and site geometry.
 - Architectural Concept: massing, levels, envelope and design intent.
 - Raumprogramm: rooms, level IDs, areas, adjacencies, accessibility and use scenarios.
-- Site investigations: survey, geotechnical report, utilities, existing structures and measured levels.
+- MDR Site Investigations: verified survey, geotechnical report, groundwater/hydrology, environmental screening, utility records and existing structures.\n- Do not approve foundation type, founding level, excavation/retaining strategy, drainage or final site grading while required investigation data remains missing or unreviewed.
 All links use stable project/module/element IDs. Preserve provenance and revision history.
 
 ## 3. System catalogue
