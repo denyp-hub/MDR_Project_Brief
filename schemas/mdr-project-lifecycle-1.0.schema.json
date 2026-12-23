@@ -1,0 +1,981 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://denyp-hub.github.io/MDR_Project_Brief/schemas/mdr-project-lifecycle-1.0.schema.json",
+  "title": "MDR Complete Project Lifecycle",
+  "description": "Evidence-based project delivery workflow from feasibility and permits through procurement, construction, handover and operation. Workflow support does not confer statutory authority or professional appointment.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "module_version",
+    "project_ref",
+    "jurisdiction",
+    "project_stage",
+    "phases",
+    "permit_register",
+    "tender_packages",
+    "construction_records",
+    "handover",
+    "operation",
+    "client_summary",
+    "professional_controls",
+    "limitations"
+  ],
+  "properties": {
+    "module_version": {
+      "const": "1.0.0"
+    },
+    "project_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "jurisdiction": {
+      "$ref": "#/$defs/jurisdiction"
+    },
+    "project_stage": {
+      "enum": [
+        "brief",
+        "feasibility",
+        "concept",
+        "permit_design",
+        "permit_submitted",
+        "permit_decision_pending",
+        "permit_granted",
+        "technical_design",
+        "tendering",
+        "contract_award",
+        "construction",
+        "commissioning",
+        "handover",
+        "in_operation",
+        "closed"
+      ]
+    },
+    "phases": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/phase"
+      }
+    },
+    "permit_register": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/permit"
+      }
+    },
+    "tender_packages": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/tender"
+      }
+    },
+    "construction_records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/site_record"
+      }
+    },
+    "handover": {
+      "$ref": "#/$defs/handover"
+    },
+    "operation": {
+      "$ref": "#/$defs/operation"
+    },
+    "client_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "current_stage",
+        "completed",
+        "next_decisions",
+        "open_items"
+      ],
+      "properties": {
+        "current_stage": {
+          "type": "string"
+        },
+        "completed": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "next_decisions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "open_items": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "plain_language_note": {
+          "type": "string"
+        }
+      }
+    },
+    "professional_controls": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "responsible_professional_required",
+        "statutory_submissions_by_authorized_party",
+        "contract_award_requires_human_approval",
+        "acceptance_requires_human_signoff"
+      ],
+      "properties": {
+        "responsible_professional_required": {
+          "const": true
+        },
+        "statutory_submissions_by_authorized_party": {
+          "const": true
+        },
+        "contract_award_requires_human_approval": {
+          "const": true
+        },
+        "acceptance_requires_human_signoff": {
+          "const": true
+        },
+        "responsible_roles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "approval_log": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/approval"
+          }
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "$defs": {
+    "jurisdiction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "country",
+        "region",
+        "municipality"
+      ],
+      "properties": {
+        "country": {
+          "type": "string"
+        },
+        "region": {
+          "type": "string"
+        },
+        "municipality": {
+          "type": "string"
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reference",
+        "status"
+      ],
+      "properties": {
+        "reference": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "official_notice",
+            "approved_plan",
+            "signed_contract",
+            "tender_submission",
+            "site_photo",
+            "inspection_record",
+            "test_report",
+            "manufacturer_document",
+            "invoice",
+            "meeting_minutes",
+            "other"
+          ]
+        },
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "issuer": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "unverified",
+            "review_required",
+            "reviewed",
+            "formally_accepted",
+            "superseded"
+          ]
+        }
+      }
+    },
+    "phase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "phase_id",
+        "title",
+        "status",
+        "tasks",
+        "deliverables"
+      ],
+      "properties": {
+        "phase_id": {
+          "enum": [
+            "brief_feasibility",
+            "concept_design",
+            "permit_design_submission",
+            "technical_design",
+            "tender_procurement",
+            "construction_supervision",
+            "commissioning_acceptance",
+            "handover_closeout",
+            "operation_maintenance"
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "not_started",
+            "in_progress",
+            "blocked",
+            "awaiting_external_decision",
+            "completed",
+            "not_applicable"
+          ]
+        },
+        "tasks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "task_id",
+              "title",
+              "status"
+            ],
+            "properties": {
+              "task_id": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "status": {
+                "enum": [
+                  "open",
+                  "in_progress",
+                  "blocked",
+                  "awaiting_review",
+                  "completed",
+                  "not_applicable"
+                ]
+              },
+              "responsible_role": {
+                "type": "string"
+              },
+              "due_date": {
+                "type": "string",
+                "format": "date"
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/evidence"
+                }
+              },
+              "notes": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "deliverables": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "document_type",
+              "title",
+              "status"
+            ],
+            "properties": {
+              "document_type": {
+                "enum": [
+                  "brief",
+                  "survey",
+                  "geotechnical_report",
+                  "concept",
+                  "permit_set",
+                  "permit_decision",
+                  "technical_drawings",
+                  "specification",
+                  "bill_of_quantities",
+                  "tender_document",
+                  "bid_comparison",
+                  "contract",
+                  "site_report",
+                  "inspection_report",
+                  "test_certificate",
+                  "as_built",
+                  "operation_manual",
+                  "handover_protocol",
+                  "other"
+                ]
+              },
+              "title": {
+                "type": "string"
+              },
+              "revision": {
+                "type": "string"
+              },
+              "status": {
+                "enum": [
+                  "draft",
+                  "for_review",
+                  "approved_for_issue",
+                  "submitted",
+                  "accepted",
+                  "superseded"
+                ]
+              },
+              "file_ref": {
+                "type": "string"
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/evidence"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "permit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "permit_type",
+        "authority",
+        "status",
+        "evidence"
+      ],
+      "properties": {
+        "permit_type": {
+          "enum": [
+            "building_permit_bauantrag",
+            "preliminary_building_inquiry_bauvoranfrage",
+            "demolition",
+            "tree_protection",
+            "water_law",
+            "road_access",
+            "heritage",
+            "fire_safety",
+            "utility_connection",
+            "other"
+          ]
+        },
+        "authority": {
+          "type": "string"
+        },
+        "reference_number": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "not_checked",
+            "required",
+            "not_required_verified",
+            "preparation",
+            "ready_for_submission",
+            "submitted",
+            "in_review",
+            "request_for_information",
+            "granted",
+            "refused",
+            "expired",
+            "closed"
+          ]
+        },
+        "submitted_at": {
+          "type": "string",
+          "format": "date"
+        },
+        "decision_at": {
+          "type": "string",
+          "format": "date"
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        },
+        "responsible_party": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "tender": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "package_id",
+        "title",
+        "procurement_status",
+        "scope",
+        "bids"
+      ],
+      "properties": {
+        "package_id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "procurement_status": {
+          "enum": [
+            "planned",
+            "documents_in_preparation",
+            "issued",
+            "clarification",
+            "bid_received",
+            "evaluation",
+            "recommendation_ready",
+            "awarded",
+            "cancelled"
+          ]
+        },
+        "scope": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "documents": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        },
+        "bids": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "bidder_ref",
+              "status"
+            ],
+            "properties": {
+              "bidder_ref": {
+                "type": "string"
+              },
+              "status": {
+                "enum": [
+                  "invited",
+                  "declined",
+                  "received",
+                  "incomplete",
+                  "clarification_required",
+                  "evaluated",
+                  "not_selected",
+                  "recommended",
+                  "awarded"
+                ]
+              },
+              "net_amount": {
+                "type": "number",
+                "minimum": 0
+              },
+              "tax_amount": {
+                "type": "number",
+                "minimum": 0
+              },
+              "gross_amount": {
+                "type": "number",
+                "minimum": 0
+              },
+              "exclusions": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "qualifications": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/evidence"
+                }
+              },
+              "evaluation_notes": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "comparison_basis": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "recommendation": {
+          "type": "string"
+        },
+        "award_approval_ref": {
+          "type": "string"
+        }
+      }
+    },
+    "site_record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record_id",
+        "record_type",
+        "date",
+        "status",
+        "description"
+      ],
+      "properties": {
+        "record_id": {
+          "type": "string"
+        },
+        "record_type": {
+          "enum": [
+            "site_visit",
+            "site_instruction",
+            "request_for_information",
+            "submittal_review",
+            "work_inspection",
+            "nonconformity",
+            "defect",
+            "change_request",
+            "progress_report",
+            "meeting_minutes",
+            "photo_record",
+            "test_or_commissioning"
+          ]
+        },
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "status": {
+          "enum": [
+            "open",
+            "in_review",
+            "action_required",
+            "resolved",
+            "closed",
+            "informational"
+          ]
+        },
+        "description": {
+          "type": "string"
+        },
+        "location_ref": {
+          "type": "string"
+        },
+        "responsible_party": {
+          "type": "string"
+        },
+        "due_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "resolution": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        },
+        "related_document_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "handover": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "acceptance_records",
+        "defect_register",
+        "required_documents"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "not_started",
+            "preparation",
+            "inspection_scheduled",
+            "defects_open",
+            "ready_for_acceptance",
+            "accepted_with_reservations",
+            "accepted",
+            "rejected",
+            "closed"
+          ]
+        },
+        "acceptance_records": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "scope",
+              "status",
+              "date"
+            ],
+            "properties": {
+              "scope": {
+                "type": "string"
+              },
+              "status": {
+                "enum": [
+                  "planned",
+                  "inspected",
+                  "accepted",
+                  "accepted_with_reservations",
+                  "rejected"
+                ]
+              },
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "protocol_ref": {
+                "type": "string"
+              },
+              "participants": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/evidence"
+                }
+              }
+            }
+          }
+        },
+        "defect_register": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "defect_id",
+              "description",
+              "status"
+            ],
+            "properties": {
+              "defect_id": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "severity": {
+                "enum": [
+                  "minor",
+                  "major",
+                  "critical",
+                  "to_be_assessed"
+                ]
+              },
+              "status": {
+                "enum": [
+                  "open",
+                  "assigned",
+                  "in_repair",
+                  "reinspection",
+                  "resolved",
+                  "accepted_with_reservation"
+                ]
+              },
+              "responsible_party": {
+                "type": "string"
+              },
+              "due_date": {
+                "type": "string",
+                "format": "date"
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/evidence"
+                }
+              }
+            }
+          }
+        },
+        "required_documents": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "document_type",
+              "status"
+            ],
+            "properties": {
+              "document_type": {
+                "enum": [
+                  "as_built_drawings",
+                  "operation_and_maintenance_manuals",
+                  "warranties",
+                  "test_certificates",
+                  "fire_safety_records",
+                  "energy_documents",
+                  "keys_and_access",
+                  "training_records",
+                  "permit_conditions_evidence",
+                  "other"
+                ]
+              },
+              "status": {
+                "enum": [
+                  "missing",
+                  "requested",
+                  "received",
+                  "checked",
+                  "accepted"
+                ]
+              },
+              "file_ref": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "commissioning_records": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        },
+        "occupancy_or_use_authorization": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "enum": [
+                "not_checked",
+                "not_required_verified",
+                "required",
+                "applied",
+                "granted",
+                "refused"
+              ]
+            },
+            "authority": {
+              "type": "string"
+            },
+            "reference_number": {
+              "type": "string"
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/evidence"
+              }
+            }
+          }
+        }
+      }
+    },
+    "operation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "asset_register",
+        "maintenance_plan"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "not_started",
+            "mobilization",
+            "active",
+            "renovation",
+            "decommissioned"
+          ]
+        },
+        "asset_register": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "asset_id",
+              "name",
+              "status"
+            ],
+            "properties": {
+              "asset_id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "manufacturer": {
+                "type": "string"
+              },
+              "model": {
+                "type": "string"
+              },
+              "serial_number": {
+                "type": "string"
+              },
+              "installation_date": {
+                "type": "string",
+                "format": "date"
+              },
+              "warranty_until": {
+                "type": "string",
+                "format": "date"
+              },
+              "service_interval_months": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "manual_ref": {
+                "type": "string"
+              },
+              "status": {
+                "enum": [
+                  "planned",
+                  "installed",
+                  "commissioned",
+                  "in_service",
+                  "replaced",
+                  "decommissioned"
+                ]
+              }
+            }
+          }
+        },
+        "maintenance_plan": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "task",
+              "interval_months",
+              "responsible_role"
+            ],
+            "properties": {
+              "task": {
+                "type": "string"
+              },
+              "interval_months": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "responsible_role": {
+                "type": "string"
+              },
+              "last_completed": {
+                "type": "string",
+                "format": "date"
+              },
+              "next_due": {
+                "type": "string",
+                "format": "date"
+              },
+              "manual_ref": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "decision",
+        "actor_role",
+        "date"
+      ],
+      "properties": {
+        "decision": {
+          "type": "string"
+        },
+        "actor_role": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "reference": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
