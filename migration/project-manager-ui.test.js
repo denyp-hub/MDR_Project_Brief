@@ -38,3 +38,11 @@ test('Project Manager exposes dependency selector, start dates and Gantt timelin
 test('Project Manager includes RACI, document and approval registers',()=>{
  for(const marker of ['pm.responsibility.push','pm.documents.push','pm.approvals.push']) assert.ok(html.includes(marker),marker);
 });
+
+test('Language menu is ordered German, English, Romanian, Russian with one globe icon',()=>{
+ const header=html.slice(html.indexOf('<header>'),html.indexOf('</header>'));
+ assert.match(header,/class="language-icon"/);
+ assert.doesNotMatch(header,/class="language-switch"/);
+ assert.match(header,/<select id="lang"[^>]*>[\\s\\S]*?<option value="de">DE<\\/option><option value="en">EN<\\/option><option value="ro">RO<\\/option><option value="ru">RU<\\/option>/);
+ assert.equal((header.match(/<select id="lang"/g)||[]).length,1);
+});
