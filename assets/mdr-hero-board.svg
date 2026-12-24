@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 760" role="img" aria-labelledby="title desc">
+<title id="title">MDR architectural concept board</title>
+<desc id="desc">A modern horizontal house in an architectural presentation, with a site plan above and a facade elevation below.</desc>
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#142d30"/><stop offset=".52" stop-color="#0b1c20"/><stop offset="1" stop-color="#071519"/></linearGradient>
+ <linearGradient id="fade" x2="1"><stop stop-color="#061519" stop-opacity=".98"/><stop offset=".38" stop-color="#061519" stop-opacity=".82"/><stop offset=".7" stop-color="#061519" stop-opacity=".12"/><stop offset="1" stop-color="#061519" stop-opacity=".04"/></linearGradient>
+ <linearGradient id="glass" x2="1" y2="1"><stop stop-color="#a8c0b9" stop-opacity=".8"/><stop offset=".48" stop-color="#38595b" stop-opacity=".9"/><stop offset="1" stop-color="#132c31"/></linearGradient>
+ <linearGradient id="stone" x2="0" y2="1"><stop stop-color="#b9ad91"/><stop offset="1" stop-color="#665f50"/></linearGradient>
+ <linearGradient id="roof" x2="0" y2="1"><stop stop-color="#3b4b49"/><stop offset="1" stop-color="#111f22"/></linearGradient>
+ <linearGradient id="timber" x2="0" y2="1"><stop stop-color="#b18d5c"/><stop offset="1" stop-color="#70583c"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#d0b77f" stop-opacity=".22"/><stop offset="1" stop-color="#d0b77f" stop-opacity="0"/></radialGradient>
+ <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#d9c58f" stroke-opacity=".11" stroke-width="1"/></pattern>
+ <pattern id="stoneLines" width="38" height="24" patternUnits="userSpaceOnUse"><path d="M0 0H38M0 12H38M19 0V12M8 12V24" fill="none" stroke="#e0d1b3" stroke-opacity=".25" stroke-width="1"/></pattern>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="18"/></filter>
+ <filter id="soft"><feGaussianBlur stdDeviation="3"/></filter>
+</defs>
+<rect width="2000" height="760" fill="url(#bg)"/>
+<rect width="2000" height="760" fill="url(#grid)"/>
+<circle cx="1450" cy="370" r="520" fill="url(#glow)"/>
+<rect width="2000" height="760" fill="url(#fade)"/>
+<path d="M42 34H1958V726H42Z" fill="none" stroke="#c7aa70" stroke-opacity=".42"/>
+<path d="M42 196H1958M42 650H1958" stroke="#c7aa70" stroke-opacity=".22" stroke-width="1"/>
+<!-- upper drawing: site plan and dimension chains -->
+<g transform="translate(1110 40)" fill="none" stroke="#ddc991" stroke-width="1.5" opacity=".8">
+ <path d="M20 20H770V132H20Z" stroke-dasharray="5 6" opacity=".55"/>
+ <path d="M235 43H555V111H235Z" stroke-width="2"/>
+ <path d="M265 57H525V97H265Z" stroke-opacity=".65"/>
+ <path d="M235 43L265 57M555 43L525 57M235 111L265 97M555 111L525 97" stroke-opacity=".5"/>
+ <path d="M170 43V111M620 43V111M170 28V18M620 28V18M170 22H620" stroke-width="1"/>
+ <path d="M164 22l8-4v8zM626 22l-8-4v8z" fill="#ddc991" stroke="none"/>
+ <path d="M790 20V132M778 20H802M778 132H802M790 20l-5 9m5-9 5 9" stroke-width="1.3"/>
+ <path d="M235 43H555M235 111H555" stroke-dasharray="3 5" opacity=".45"/>
+</g>
+<g fill="#e7d8b6" font-family="Manrope,Arial,sans-serif" font-size="13" letter-spacing="2" opacity=".82">
+ <text x="1360" y="34">SITE PLAN / 01</text>
+ <text x="1360" y="60" font-size="11" letter-spacing="1.4">23.0 m  ×  37.2 m</text>
+ <text x="1910" y="62" text-anchor="middle" font-size="16">N</text>
+</g>
+<path d="M1908 75v36m0-36-8 12m8-12 8 12" fill="none" stroke="#e4cf9a" stroke-width="2"/>
+<!-- landscape silhouettes -->
+<g fill="none" stroke="#6f8274" stroke-width="5" opacity=".42">
+ <path d="M870 560V370m0 85-36-42m36 13 35-49M1875 530V345m0 88-38-48m38 20 34-48M1030 572V420m0 62-27-33m27 8 30-42"/>
+</g>
+<g fill="#263e36" opacity=".55">
+ <path d="M870 355l-42 70h28l-37 60h100l-39-60h29zM1875 325l-48 83h33l-43 65h112l-42-65h31zM1030 402l-34 60h24l-30 47h82l-31-47h24z"/>
+</g>
+<!-- house shadow and garden platform -->
+<path d="M760 590L1315 365 1950 570 1390 745Z" fill="#02090b" opacity=".55" filter="url(#shadow)"/>
+<path d="M770 560L1325 335 1920 535 1370 705Z" fill="#31443c" stroke="#bca77d" stroke-opacity=".6" stroke-width="2"/>
+<path d="M770 560L1325 335 1920 535 1370 705Z" fill="none" stroke="#d9c58f" stroke-opacity=".22" stroke-width="1" stroke-dasharray="8 8"/>
+<path d="M830 565L1325 365 1840 538 1365 680Z" fill="#4a5548" opacity=".45"/>
+<!-- lower house volume -->
+<path d="M900 440L1350 260 1840 425 1405 615Z" fill="url(#roof)" stroke="#d3c094" stroke-width="3"/>
+<path d="M900 440L1405 615V704L900 525Z" fill="url(#stone)" stroke="#d7c69e" stroke-width="2"/>
+<path d="M900 440L1405 615V704L900 525Z" fill="url(#stoneLines)" opacity=".55"/>
+<path d="M1405 615L1840 425V520L1405 704Z" fill="#8d846f" stroke="#c9b991" stroke-width="2"/>
+<path d="M1405 615L1840 425V520L1405 704Z" fill="url(#stoneLines)" opacity=".45"/>
+<!-- panoramic glazing, front -->
+<path d="M958 456L1370 602V680L958 535Z" fill="url(#glass)" stroke="#e0d1ad" stroke-width="3"/>
+<path d="M958 456L1370 602V680L958 535Z" fill="#a5b9b0" opacity=".12"/>
+<g fill="none" stroke="#d8c99f" stroke-width="7" opacity=".92">
+ <path d="M1040 485V564M1122 514V593M1204 543V622M1287 573V651"/>
+ <path d="M958 535L1370 680" stroke-width="2"/>
+</g>
+<g fill="none" stroke="#d9c89b" stroke-width="2" opacity=".45">
+ <path d="M982 465L1360 600M982 535L1360 670"/>
+</g>
+<!-- right wing glazing and stone -->
+<path d="M1440 605L1794 450V512L1440 670Z" fill="url(#glass)" stroke="#d7c69e" stroke-width="2.5"/>
+<g stroke="#d8c99f" stroke-width="5" opacity=".9"><path d="M1525 568V633M1615 528V594M1705 489V555"/></g>
+<path d="M1440 670L1794 512" stroke="#e1cf9e" stroke-width="3"/>
+<!-- upper floating volume -->
+<path d="M1130 300L1500 145 1855 265 1475 430Z" fill="#26383a" stroke="#d7c69e" stroke-width="3"/>
+<path d="M1180 300L1500 168 1808 273 1475 414Z" fill="url(#glass)" stroke="#d8c99f" stroke-width="2"/>
+<path d="M1130 300L1475 430V492L1130 364Z" fill="#9b9078" stroke="#c9b991" stroke-width="2"/>
+<path d="M1130 300L1475 430V492L1130 364Z" fill="url(#stoneLines)" opacity=".5"/>
+<path d="M1475 430L1855 265V326L1475 492Z" fill="#17292c" stroke="#c9b991" stroke-width="2"/>
+<g fill="none" stroke="#d7c69e" stroke-width="5">
+ <path d="M1265 264L1265 396M1370 220L1370 435M1570 196L1570 388M1670 230L1670 345"/>
+</g>
+<!-- broad floating roof and timber soffit -->
+<path d="M820 390L1315 185 1930 392 1428 610Z" fill="url(#roof)" stroke="#e1d0a6" stroke-width="4"/>
+<path d="M820 390L1428 610 1428 626 820 406Z" fill="url(#timber)" stroke="#c9ad78" stroke-width="1.5"/>
+<path d="M1428 610L1930 392V408L1428 626Z" fill="#806746" stroke="#c9ad78" stroke-width="1.5"/>
+<path d="M845 388L1318 198 1902 395 1425 594Z" fill="none" stroke="#d8c99f" stroke-opacity=".55" stroke-width="2"/>
+<!-- roof seams -->
+<g stroke="#c8b68c" stroke-opacity=".28" stroke-width="1.3">
+ <path d="M960 332L1548 535M1080 282L1665 485M1200 232L1780 435"/>
+</g>
+<!-- warm interior glow -->
+<path d="M1010 482L1360 605V670L1010 545Z" fill="#d2a96d" opacity=".11"/>
+<!-- foreground planting and path -->
+<g fill="#71806b" opacity=".9">
+ <circle cx="880" cy="590" r="15"/><circle cx="900" cy="582" r="18"/><circle cx="924" cy="596" r="13"/>
+ <circle cx="1765" cy="610" r="17"/><circle cx="1790" cy="596" r="22"/><circle cx="1817" cy="613" r="15"/>
+ <circle cx="1190" cy="676" r="10"/><circle cx="1210" cy="670" r="14"/><circle cx="1230" cy="680" r="9"/>
+</g>
+<g stroke="#d9c58f" stroke-opacity=".55" stroke-width="1.4" fill="none">
+ <path d="M860 612l22-24 18 24m-6 2 17-17 18 18M1745 632l18-26 19 26m-3 1 17-22 20 22"/>
+</g>
+<!-- lower drawing: facade elevation -->
+<g transform="translate(910 668)" fill="none" stroke="#dfcc98" stroke-width="1.5" opacity=".78">
+ <path d="M0 54H990M32 54V5H910V54"/>
+ <path d="M32 5L260 -32 570 -32 910 5" stroke-width="2"/>
+ <path d="M32 5L260 -32 570 -32 910 5" stroke-dasharray="3 5" opacity=".5"/>
+ <path d="M60 12H310V54H60ZM330 12H560V54H330ZM580 12H880V54H580Z"/>
+ <path d="M130 12V54M205 12V54M400 12V54M485 12V54M655 12V54M730 12V54M805 12V54"/>
+ <path d="M0 66V78M990 66V78M0 73H990" stroke-width="1"/>
+ <path d="M0 73l8-4v8zM990 73l-8-4v8z" fill="#dfcc98" stroke="none"/>
+ <path d="M18 -6V56M10 -6H26M10 56H26" stroke-width="1"/>
+</g>
+<g fill="#e7d8b6" font-family="Manrope,Arial,sans-serif" font-size="11" letter-spacing="2" opacity=".72">
+ <text x="920" y="742">FACADE ELEVATION / 02</text>
+ <text x="1910" y="742" text-anchor="end">MDR  ·  ARCHITECTURAL LAB</text>
+</g>
+<!-- left quiet field for the headline -->
+<rect x="42" y="34" width="720" height="692" fill="#07181c" opacity=".2"/>
+<path d="M770 34V726" stroke="#c7aa70" stroke-opacity=".25" stroke-dasharray="3 8"/>
+<path d="M70 630H600" stroke="#c7aa70" stroke-opacity=".35"/>
+<path d="M70 630V652M600 630V652" stroke="#c7aa70" stroke-opacity=".35"/>
+</svg>
