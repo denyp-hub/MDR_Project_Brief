@@ -16,3 +16,16 @@ test('Project Manager UI JavaScript parses without syntax errors',()=>{
 test('Project Manager supports task, milestone, decision, risk, issue and change registers',()=>{
  for(const marker of ['pm.tasks.push','pm.milestones.push','pm.decisions.push','pm.risks.push','pm.issues.push','pm.changes.push']) assert.ok(html.includes(marker),marker);
 });
+
+test('Project Manager exposes Gantt dates and task dependencies',()=>{
+ assert.ok(html.includes('start_date:ts.value'));
+ assert.ok(html.includes('dependency_refs:tdep.value'));
+ assert.ok(html.includes('gantt-chart'));
+});
+test('Project Manager includes RACI, document register and approval records',()=>{
+ for(const marker of ['pm.responsibility.push','pm.documents.push','pm.approvals.push']) assert.ok(html.includes(marker),marker);
+});
+test('approval UI clearly states its legal limitation',()=>{
+ assert.ok(html.includes('qualified electronic signature'));
+ assert.ok(html.includes('qualifizierte elektronische Signatur'));
+});
