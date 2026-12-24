@@ -29,3 +29,12 @@ test('approval UI clearly states its legal limitation',()=>{
  assert.ok(html.includes('qualified electronic signature'));
  assert.ok(html.includes('qualifizierte elektronische Signatur'));
 });
+
+test('Project Manager exposes dependency selector, start dates and Gantt timeline',()=>{
+ assert.ok(html.includes('dependency_refs:tdep.value'));
+ assert.ok(html.includes('start_date:ts.value'));
+ assert.ok(html.includes('gantt-chart'));
+});
+test('Project Manager includes RACI, document and approval registers',()=>{
+ for(const marker of ['pm.responsibility.push','pm.documents.push','pm.approvals.push']) assert.ok(html.includes(marker),marker);
+});
