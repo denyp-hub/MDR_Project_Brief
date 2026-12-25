@@ -1,0 +1,113 @@
+{
+  "schemaVersion": "1.0.0",
+  "databaseId": "MDR-DE-COSTS",
+  "title": "MDR Cost Database — Germany",
+  "country": "DE",
+  "currency": "EUR",
+  "priceBasis": "net",
+  "taxHandling": "VAT shown separately; never included twice",
+  "dataStatus": "STRUCTURE_ONLY_NO_VERIFIED_UNIT_PRICES",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "lastContentReview": null,
+  "databaseVersion": "0.1.0",
+  "methodology": {
+    "standard": "DIN 276 (licensed reference; use current edition)",
+    "costEstimateLevel": "Preliminary cost framework only until project quantities and current regional cost data are validated",
+    "regionalization": "Use current licensed BKI city/county regional factor where available; do not infer a local factor from a federal index",
+    "timeAdjustment": "Use the relevant Destatis construction price index series and matching base period; document series, base year, reference quarter and calculation",
+    "marketValidation": "Validate material and trade prices with dated regional supplier/contractor quotations; record scope, location, validity and VAT basis",
+    "lifeCycle": "Keep construction cost, operating cost and life-cycle cost as separate views",
+    "uncertainty": "Show Von/Mittel/Bis range and explicit exclusions; do not show a single precise figure when source quality does not support it"
+  },
+  "groups": [
+    {
+      "code": "100",
+      "name": "Grundstück",
+      "items": []
+    },
+    {
+      "code": "200",
+      "name": "Vorbereitende Maßnahmen",
+      "items": []
+    },
+    {
+      "code": "300",
+      "name": "Bauwerk — Baukonstruktionen",
+      "items": []
+    },
+    {
+      "code": "400",
+      "name": "Bauwerk — Technische Anlagen",
+      "items": []
+    },
+    {
+      "code": "500",
+      "name": "Außenanlagen und Freiflächen",
+      "items": []
+    },
+    {
+      "code": "600",
+      "name": "Ausstattung und Kunstwerke",
+      "items": []
+    },
+    {
+      "code": "700",
+      "name": "Baunebenkosten",
+      "items": []
+    },
+    {
+      "code": "800",
+      "name": "Finanzierung",
+      "items": []
+    }
+  ],
+  "recordSchema": {
+    "required": [
+      "id",
+      "costGroup",
+      "description",
+      "unit",
+      "priceMinNet",
+      "priceTypicalNet",
+      "priceMaxNet",
+      "regionCode",
+      "priceDate",
+      "validUntil",
+      "sourceId",
+      "sourceReference",
+      "scope",
+      "quality"
+    ],
+    "unitExamples": [
+      "m²",
+      "m³",
+      "m",
+      "Stk",
+      "kg",
+      "h",
+      "Pauschal"
+    ],
+    "qualityValues": [
+      "licensed-statistical",
+      "official-indexed",
+      "supplier-quotation",
+      "contractor-quotation",
+      "verified-project-cost"
+    ],
+    "rules": [
+      "No invented values",
+      "No source-less prices",
+      "No price without date and unit",
+      "Separate material, labour, plant and ancillary costs where source permits",
+      "Store net prices and VAT treatment explicitly",
+      "Store regional and project scope",
+      "Expired quotations are not silently reused"
+    ]
+  },
+  "records": [],
+  "notes": [
+    "No unit prices are populated in this starter database. This is deliberate: licensed BKI tables and dated local quotations must be imported and verified before MDR displays market totals.",
+    "Destatis indices are for time adjustment, not standalone local market unit prices."
+  ]
+}
