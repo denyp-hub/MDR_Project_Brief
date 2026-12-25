@@ -40,7 +40,7 @@ for (const source of registry.sources) {
   }
 }
 const report = { schemaVersion: '1.0.0', checkedAt, policy: 'Header monitoring only. A changed header is a review signal, not proof of a legal or price change. A reachable URL is not proof that its content is current or applicable.', results };
-await fs.writeFile(monitorPath, JSON.stringify(report, null, 2) + '\\n');
+await fs.writeFile(monitorPath, JSON.stringify(report, null, 2) + '\n');
 const changedCount = Object.values(results).filter(x => x.metadataChangedSincePreviousCheck).length;
 const unavailableCount = Object.values(results).filter(x => x.status === 'unavailable' || x.status === 'http-warning').length;
 console.log(`Checked ${Object.keys(results).length} sources at ${checkedAt}; ${changedCount} metadata changes; ${unavailableCount} availability warnings.`);
