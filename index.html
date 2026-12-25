@@ -67,6 +67,10 @@ footer{position:relative;z-index:20;display:flex;gap:8px;flex-wrap:wrap;margin-t
 #manager-nav .manager-entry.active{background:#17342d;border-color:#e0c27b}
 @media(max-width:720px){#nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
 @media(max-width:420px){#nav{grid-template-columns:1fr}#nav button .nav-art{aspect-ratio:16/9}}
+/* Center the 13th (final) questionnaire card on the last row */
+#nav button:nth-child(13){grid-column:2}
+@media(max-width:720px){#nav button:nth-child(13){grid-column:1 / -1;width:calc(50% - 4px);justify-self:center}}
+@media(max-width:420px){#nav button:nth-child(13){grid-column:auto;width:100%;justify-self:stretch}}
 </style>
 <style id="mdr-final-polish">
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
