@@ -1,0 +1,28 @@
+name: MDR source freshness monitor
+on:
+  schedule:
+    - cron: '17 6 1 * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  check-sources:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check official source metadata
+        run: node scripts/check-sources.mjs
+      - name: Commit monitoring report
+        run: |
+          if git diff --quiet -- data/source-monitor.json; then
+            echo "No monitoring report changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/source-monitor.json
+          git commit -m "chore: refresh MDR source freshness monitor"
+          git push
