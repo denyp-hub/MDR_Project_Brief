@@ -56,6 +56,10 @@ footer{position:relative;z-index:20;display:flex;gap:8px;flex-wrap:wrap;margin-t
 
 /* Approved 13-image architectural navigation */
 #nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border:0;background:transparent;margin:0 0 14px}
+
+/* Expanded questionnaire must occupy a complete row of the card grid. */
+#nav > #body{grid-column:1 / -1;grid-row:auto;width:100%;min-width:0;max-width:100%;box-sizing:border-box;}
+#nav > #body[hidden]{display:none!important;}
 #nav button{display:flex;flex:none;min-width:0;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:8px;padding:10px;border:1px solid #c6a45e66;border-radius:3px;background:rgba(3,22,19,.72);color:#eee5d5;}
 #nav button:hover{background:#102c27;border-color:#c6a45e;color:#f4ead6}
 #nav button.active{background:#16312a;border:1px solid #d5b66e;color:#f7e9c5;box-shadow:inset 0 0 0 1px #c6a45e33}
@@ -68,9 +72,9 @@ footer{position:relative;z-index:20;display:flex;gap:8px;flex-wrap:wrap;margin-t
 @media(max-width:720px){#nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
 @media(max-width:420px){#nav{grid-template-columns:1fr}#nav button .nav-art{aspect-ratio:16/9}}
 /* Center the 13th (final) questionnaire card on the last row */
-#nav button:nth-child(13){grid-column:2}
-@media(max-width:720px){#nav button:nth-child(13){grid-column:1 / -1;width:calc(50% - 4px);justify-self:center}}
-@media(max-width:420px){#nav button:nth-child(13){grid-column:auto;width:100%;justify-self:stretch}}
+#nav button:nth-of-type(13){grid-column:2}
+@media(max-width:720px){#nav button:nth-of-type(13){grid-column:1 / -1;width:calc(50% - 4px);justify-self:center}}
+@media(max-width:420px){#nav button:nth-of-type(13){grid-column:auto;width:100%;justify-self:stretch}}
 
 .responsibility-note{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;margin:12px 0 18px;border:1px solid #c6a45e66;background:#f6f1e6;color:#243634;border-radius:10px}.responsibility-note p{margin:0;font-size:13px;line-height:1.5}.responsibility-badge{flex:0 0 auto;padding:5px 8px;border:1px solid #b89a5c;border-radius:999px;color:#735b2e;font-size:10px;font-weight:700;letter-spacing:.04em}.responsibility-mdr{background:#edf1ed;border-color:#78917d}.responsibility-mdr .responsibility-badge{border-color:#78917d;color:#355b42}.nav-role{display:block;margin-top:5px;font-size:9px;line-height:1.25;letter-spacing:.04em;color:#c6a45e}.site-analysis-summary,.site-analysis-item{padding:12px;border:1px solid #d5c8ad;border-radius:8px;background:#fffdf8;color:#243634}.site-analysis-item{display:flex;flex-direction:column;gap:5px}.site-analysis-item small{display:block;line-height:1.45;color:#65716c}.site-analysis-summary{margin:12px 0}.system-derived{background:#f1eee6!important;color:#6b756f!important;cursor:not-allowed}.service-choice{display:flex;align-items:flex-start;gap:10px;padding:12px;border:1px solid #d5c8ad;border-radius:8px;background:#fffdf8}
 
